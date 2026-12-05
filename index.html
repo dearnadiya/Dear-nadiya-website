@@ -987,6 +987,39 @@ async function findCustomerPayments(
   }
 }
 
+   /* =========================================
+   FINAL FIX - NAVIGASI HALAMAN CUSTOMER
+   Hanya halaman yang dipilih yang ditampilkan
+========================================= */
+
+/* Sembunyikan semua halaman utama */
+.portal > section#dashboard:not(.page-active),
+.portal > section#rekap:not(.page-active),
+.portal > section#checkoutYuk:not(.page-active),
+.portal > section#pembayaran:not(.page-active),
+.portal > section#rekapDetail:not(.page-active) {
+  display: none !important;
+}
+
+/* Tampilkan halaman yang sedang aktif */
+.portal > section#dashboard.page-active,
+.portal > section#rekap.page-active,
+.portal > section#checkoutYuk.page-active,
+.portal > section#pembayaran.page-active,
+.portal > section#rekapDetail.page-active {
+  display: block !important;
+}
+
+/* Pastikan dashboard tidak memaksa halaman lain terbuka */
+.portal > section#dashboard:not(.page-active) {
+  display: none !important;
+}
+
+/* Detail rekap hanya muncul saat dibuka */
+#rekapDetail:not(.page-active) {
+  display: none !important;
+}
+
   </style>
 
 </head>
