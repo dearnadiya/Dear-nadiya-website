@@ -10117,3 +10117,95 @@ header .brand .header-mascot {
     font-size: 27px;
   }
 }
+
+      
+/* =========================================
+   DEAR NADIYA - FEATURE INTRO IMAGE
+   Gambar di atas judul setiap fitur
+========================================= */
+
+/* Susunan utama setiap halaman fitur */
+#rekap .recap-intro,
+#checkoutYuk .checkout-intro,
+#pembayaran .payment-intro {
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 22px !important;
+
+  text-align: center !important;
+  width: 100% !important;
+}
+
+/* Area gambar maskot */
+#rekap .recap-intro-mascot,
+#checkoutYuk .checkout-intro-mascot,
+#pembayaran .payment-intro-mascot {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+}
+
+/* Ukuran gambar maskot */
+#rekap .recap-intro-mascot img,
+#checkoutYuk .checkout-intro-mascot img,
+#pembayaran .payment-intro-mascot img {
+  display: block !important;
+
+  width: 100% !important;
+  max-width: 760px !important;
+  height: auto !important;
+  max-height: 260px !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 auto !important;
+}
+
+/* Area judul dan deskripsi */
+#rekap .recap-intro-text,
+#checkoutYuk .checkout-intro-text,
+#pembayaran .payment-intro-text {
+  width: 100% !important;
+  max-width: 850px !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
+
+/* Judul fitur */
+#rekap .recap-intro-text h2,
+#checkoutYuk .checkout-intro-text h2,
+#pembayaran .payment-intro-text h2 {
+  text-align: center !important;
+  margin: 8px auto 12px !important;
+}
+
+/* Deskripsi fitur */
+#rekap .recap-intro-text .panel-description,
+#checkoutYuk .checkout-intro-text .panel-description,
+#pembayaran .payment-intro-text .panel-description {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Tampilan HP */
+@media (max-width: 700px) {
+  #rekap .recap-intro-mascot img,
+  #checkoutYuk .checkout-intro-mascot img,
+  #pembayaran .payment-intro-mascot img {
+    max-width: 100% !important;
+    max-height: 190px !important;
+  }
+
+  #rekap .recap-intro,
+  #checkoutYuk .checkout-intro,
+  #pembayaran .payment-intro {
+    gap: 14px !important;
+  }
+}
