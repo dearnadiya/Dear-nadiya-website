@@ -1204,9 +1204,11 @@ async function findCustomerPayments(
 
   <div
   class="dn-announcement-list"
-  id="dnAnnouncementList"
+  id="customerAnnouncementList"
 >
-  <p>Memuat pengumuman...</p>
+  <p class="dn-announcement-empty">
+    Memuat pengumuman...
+  </p>
 </div>
  
   <!-- PANDUAN INTERAKTIF -->
@@ -2047,72 +2049,147 @@ required
 
 
 /* =====================================
-   PENGUMUMAN DARI ADMIN
+   PENGUMUMAN CUSTOMER
 ===================================== */
 
-async function loadCustomerAnnouncementsPortal() {
+async function loadCustomerPortalAnnouncements() {
 
   const container = document.getElementById(
-    "dnAnnouncementList"
+    "customerAnnouncementList"
   );
 
   if (!container) return;
 
-  container.innerHTML = "<p>Memuat pengumuman...</p>";
+  const categories = [
+    {
+      key: "INFO",
+      title: "Informasi",
+      empty: "Belum ada informasi terbaru."
+    },
+    {
+      key: "UPDATE",
+      title: "Update",
+      empty: "Belum ada pembaruan terbaru."
+    },
+    {
+      key: "REMINDER",
+      title: "Reminder",
+      empty: "Belum ada pengingat saat ini."
+    }
+  ];
 
-  const { data, error } = await supabaseClient
+  const {
+    data,
+    error
+  } = await supabaseClient
     .from("customer_announcements")
-    .select("id, category, title, content, sort_order")
+    .select("id, category, title, content, sort_order, is_active")
     .eq("is_active", true)
-    .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: false });
+    .order("sort_order", { ascending: true });
 
   if (error) {
-    console.error("Gagal memuat pengumuman:", error);
-    container.innerHTML =
-      "<p>Pengumuman belum dapat dimuat. Silakan coba lagi.</p>";
+
+    console.error(
+      "Gagal memuat pengumuman customer:",
+      error
+    );
+
+    container.innerHTML = categories.map(function(category) {
+
+      return `
+        <article class="dn-announcement">
+
+          <span class="dn-announcement-tag">
+            ${category.key}
+          </span>
+
+          <div>
+            <h3>${category.title}</h3>
+            <p>
+              Pengumuman belum dapat dimuat.
+              Silakan coba kembali nanti.
+            </p>
+          </div>
+
+        </article>
+      `;
+
+    }).join("");
+
     return;
   }
 
-  if (!data || data.length === 0) {
-    container.innerHTML =
-      "<p>Belum ada pengumuman terbaru.</p>";
-    return;
+  function safeText(value) {
+
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+
   }
 
-  container.innerHTML = "";
+  const announcements = data || [];
 
-  data.forEach(function(item) {
+  container.innerHTML = categories.map(function(category) {
 
-    const article = document.createElement("article");
-    article.className = "dn-announcement";
+    const items = announcements.filter(function(item) {
 
-    const tag = document.createElement("span");
-    tag.className = "dn-announcement-tag";
-    tag.textContent = item.category;
+      return String(item.category || "")
+        .trim()
+        .toUpperCase() === category.key;
 
-    const content = document.createElement("div");
+    });
 
-    const title = document.createElement("h3");
-    title.textContent = item.title;
+    if (items.length === 0) {
 
-    const description = document.createElement("p");
-    description.textContent = item.content;
+      return `
+        <article class="dn-announcement">
 
-    content.appendChild(title);
-    content.appendChild(description);
+          <span class="dn-announcement-tag">
+            ${category.key}
+          </span>
 
-    article.appendChild(tag);
-    article.appendChild(content);
+          <div>
+            <h3>${category.title}</h3>
 
-    container.appendChild(article);
+            <p class="dn-announcement-empty">
+              ${category.empty}
+            </p>
+          </div>
 
-  });
+        </article>
+      `;
+
+    }
+
+    return items.map(function(item) {
+
+      return `
+        <article class="dn-announcement">
+
+          <span class="dn-announcement-tag">
+            ${category.key}
+          </span>
+
+          <div>
+            <h3>${safeText(item.title)}</h3>
+
+            <p>
+              ${safeText(item.content).replace(/\n/g, "<br>")}
+            </p>
+          </div>
+
+        </article>
+      `;
+
+    }).join("");
+
+  }).join("");
 
 }
-
-loadCustomerAnnouncementsPortal();
-
+ 
   /* =========================
      GLOBAL DATA
   ========================= */
@@ -13831,6 +13908,8 @@ document
   openCustomerPage(
     requestedPage || "dashboard"
   );
+
+  loadCustomerPortalAnnouncements();
 
 })();
   
