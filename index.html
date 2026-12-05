@@ -31,42 +31,38 @@ content="width=device-width, initial-scale=1"
   box-sizing: border-box;
 }
 
-/* ==========================================
-   SISTEM HALAMAN CUSTOMER DEAR NADIYA
-========================================== */
+/* =========================================
+   CUSTOMER PORTAL - PERBAIKAN TAMPILAN
+========================================= */
 
 .portal {
   display: block !important;
-  width: 100% !important;
-  max-width: 1200px !important;
-  margin: 0 auto !important;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
   padding: 30px 20px 60px;
   box-sizing: border-box;
 }
 
-/* Sembunyikan semua halaman utama */
 .portal > section {
   display: none !important;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  float: none;
-  position: relative;
 }
 
-/* Tampilkan hanya halaman yang aktif */
+/* Dashboard sebagai halaman awal */
+#dashboard {
+  display: flex !important;
+}
+
+/* Halaman aktif */
 .portal > section.page-active {
   display: block !important;
 }
 
-/* Hero Dashboard */
-#dashboard.page-active {
+.portal > section#dashboard.page-active {
   display: flex !important;
-}
-
-/* Detail rekap tetap bisa dibuka */
-#rekapDetail.page-active {
-  display: block !important;
 }
 
     /* =========================
