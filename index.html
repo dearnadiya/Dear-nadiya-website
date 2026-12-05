@@ -2011,19 +2011,17 @@ const tabunganStatus =
   ========================= */
 
   if (dashboardSection) {
+  dashboardSection.classList.remove("page-active");
+}
 
-    dashboardSection.classList.remove("page-active");
-
-detailSection.classList.add("page-active");
-
+if (detailSection) {
+  detailSection.classList.add("page-active");
 
   detailSection.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
-
 }
-
 
 /* =========================
    CLOSE RECAP DETAIL
