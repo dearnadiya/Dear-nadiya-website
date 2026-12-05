@@ -10350,3 +10350,52 @@ header .brand .header-mascot {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =====================================
+   LAYOUT PENGUMUMAN CUSTOMER
+===================================== */
+
+.dn-announcement {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px;
+  position: relative;
+  padding: 20px;
+}
+
+/* Label INFO / UPDATE / REMINDER */
+.dn-announcement-tag {
+  align-self: flex-end !important;
+  order: 0;
+  margin: 0;
+  width: fit-content;
+  text-align: right;
+}
+
+/* Judul dan isi pengumuman */
+.dn-announcement > div {
+  order: 1;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.dn-announcement h3 {
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+.dn-announcement p {
+  margin: 0;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+  .dn-announcement {
+    padding: 16px;
+  }
+}
