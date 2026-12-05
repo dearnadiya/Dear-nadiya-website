@@ -903,9 +903,10 @@ async function findCustomerPayments(
 >
 
   <img
-    src="mascot.png"
-    alt="Dear Nadiya"
-  >
+  class="header-mascot"
+  src="mascot-header-reference.png"
+  alt="Maskot Dear Nadiya"
+>
 
   <div>
 
@@ -982,20 +983,30 @@ async function findCustomerPayments(
   </div>
 
   <!-- SAPAAN CUSTOMER -->
-  <div class="dn-welcome-card">
+<div class="dn-welcome-card">
 
-    <div class="dn-avatar">♡</div>
-
-    <div>
-      <h2>Hai, Dearest! 💗</h2>
-      <p>
-        Selamat datang di dunia kecil Dear Nadiya.
-        Yuk, temukan dan pantau perjalanan pesananmu!
-      </p>
-      <small>Customer Portal • No Login Required</small>
-    </div>
-
+  <div class="dn-welcome-image">
+    <img
+      src="mascot-dashboard.png"
+      alt="Maskot Welcome Dear Nadiya"
+    >
   </div>
+
+  <div class="dn-welcome-content">
+    <span class="dn-eyebrow">HELLO, DEAREST!</span>
+
+    <h2>Hai, Dearest! 💗</h2>
+
+    <p>
+      Selamat datang di Dear Nadiya "The K-Pop Hub".
+      Yuk, temukan dan pantau perjalanan pesananmu
+      dengan lebih mudah!
+    </p>
+
+    <small>Customer Portal • No Login Required</small>
+  </div>
+
+</div>
 
   <!-- MENU UTAMA -->
   <div class="dn-feature-grid">
@@ -1027,12 +1038,20 @@ async function findCustomerPayments(
   </div>
 
   <!-- PENGUMUMAN -->
-  <div class="dn-section-heading">
-    <div>
-      <span class="dn-eyebrow">LATEST INFORMATION</span>
-      <h2>📢 Pengumuman</h2>
-    </div>
+<div class="dn-section-heading dn-announcement-heading">
+
+  <div class="dn-heading-text">
+    <span class="dn-eyebrow">LATEST INFORMATION</span>
+    <h2>📢 Pengumuman</h2>
   </div>
+
+  <img
+    src="mascot-announcement.png"
+    alt="Maskot Informasi Dear Nadiya"
+    class="dn-announcement-mascot"
+  >
+
+</div>
 
   <div class="dn-announcement-list">
 
@@ -1072,56 +1091,168 @@ async function findCustomerPayments(
 
   </div>
 
-  <!-- PANDUAN -->
-  <div class="dn-section-heading">
-    <div>
-      <span class="dn-eyebrow">HOW TO USE</span>
-      <h2>♡ Panduan Dear Nadiya</h2>
-    </div>
+  <!-- PANDUAN INTERAKTIF -->
+<div class="dn-section-heading">
+  <div>
+    <span class="dn-eyebrow">HOW TO USE</span>
+    <h2>♡ Panduan Dear Nadiya</h2>
+    <p>Pilih panduan untuk melihat cara menggunakan Customer Portal.</p>
   </div>
+</div>
 
-  <div class="dn-guide-grid">
+<div class="dn-guide-grid">
 
-    <div class="dn-guide-card">
-      <span>🔎</span>
+  <!-- PANDUAN 1 -->
+  <details class="dn-guide-card">
+
+    <summary>
+      <span class="dn-guide-icon">🔎</span>
       <h3>Cari Pesanan</h3>
-      <p>
-        Buka Rekap GO, lalu cari menggunakan
-        nama customer atau 4 digit terakhir WhatsApp.
-      </p>
-    </div>
+      <p>Cara menemukan data pesanan kamu.</p>
+      <span class="dn-guide-action">Lihat panduan +</span>
+    </summary>
 
-    <div class="dn-guide-card">
-      <span>📦</span>
+    <div class="dn-guide-detail">
+
+      <img
+        src="Maskot-rekap.png"
+        alt="Panduan mencari pesanan"
+      >
+
+      <h4>Bagaimana cara mencari pesanan?</h4>
+
+      <ol>
+        <li>Buka menu <strong>Rekap GO</strong>.</li>
+        <li>Masukkan nama customer pada kolom pencarian.</li>
+        <li>Jika diperlukan, gunakan 4 digit terakhir nomor WhatsApp.</li>
+        <li>Pilih hasil pencarian yang sesuai dengan identitas kamu.</li>
+        <li>Buka detail rekap untuk melihat pesanan.</li>
+      </ol>
+
+      <button
+        type="button"
+        onclick="openCustomerPage('rekap')"
+      >
+        Buka Rekap GO →
+      </button>
+
+    </div>
+  </details>
+
+  <!-- PANDUAN 2 -->
+  <details class="dn-guide-card">
+
+    <summary>
+      <span class="dn-guide-icon">📦</span>
       <h3>Pantau Barang</h3>
-      <p>
-        Periksa status pembayaran dan posisi
-        barang melalui detail rekap.
-      </p>
-    </div>
+      <p>Cek status pembayaran dan posisi barang.</p>
+      <span class="dn-guide-action">Lihat panduan +</span>
+    </summary>
 
-    <div class="dn-guide-card">
-      <span>🛒</span>
-      <h3>Checkout</h3>
-      <p>
-        Cari nama customer untuk melihat barang
-        yang sudah siap checkout.
-      </p>
-    </div>
+    <div class="dn-guide-detail">
 
-    <div class="dn-guide-card">
-      <span>💗</span>
+      <img
+        src="Maskot-rekap.png"
+        alt="Panduan memantau barang"
+      >
+
+      <h4>Bagaimana cara memantau barang?</h4>
+
+      <ol>
+        <li>Buka menu <strong>Rekap GO</strong>.</li>
+        <li>Cari nama customer atau 4 digit terakhir WhatsApp.</li>
+        <li>Pilih kategori dan batch pesanan yang sesuai.</li>
+        <li>Buka detail pesanan untuk melihat informasi barang.</li>
+        <li>Perhatikan status pembayaran dan posisi barang yang ditampilkan.</li>
+      </ol>
+
+      <button
+        type="button"
+        onclick="openCustomerPage('rekap')"
+      >
+        Pantau Pesanan →
+      </button>
+
+    </div>
+  </details>
+
+  <!-- PANDUAN 3 -->
+  <details class="dn-guide-card">
+
+    <summary>
+      <span class="dn-guide-icon">🛒</span>
+      <h3>Checkout Yuk!</h3>
+      <p>Cara melihat barang yang siap checkout.</p>
+      <span class="dn-guide-action">Lihat panduan +</span>
+    </summary>
+
+    <div class="dn-guide-detail">
+
+      <img
+        src="Maskot-checkout.png"
+        alt="Panduan Checkout Yuk"
+      >
+
+      <h4>Bagaimana cara checkout?</h4>
+
+      <ol>
+        <li>Buka menu <strong>Checkout Yuk!</strong>.</li>
+        <li>Masukkan nama customer pada kolom pencarian.</li>
+        <li>Periksa daftar barang yang tersedia.</li>
+        <li>Pastikan barang tersebut benar-benar milik kamu.</li>
+        <li>Ikuti informasi checkout yang ditampilkan.</li>
+      </ol>
+
+      <button
+        type="button"
+        onclick="openCustomerPage('checkoutYuk')"
+      >
+        Buka Checkout Yuk! →
+      </button>
+
+    </div>
+  </details>
+
+  <!-- PANDUAN 4 -->
+  <details class="dn-guide-card">
+
+    <summary>
+      <span class="dn-guide-icon">💗</span>
       <h3>Upload Pembayaran</h3>
-      <p>
-        Isi identitas customer dan kirim bukti
-        pembayaran melalui menu Pembayaran.
-      </p>
+      <p>Cara mengirim bukti pembayaran.</p>
+      <span class="dn-guide-action">Lihat panduan +</span>
+    </summary>
+
+    <div class="dn-guide-detail">
+
+      <img
+        src="Maskot-bill.png"
+        alt="Panduan upload pembayaran"
+      >
+
+      <h4>Bagaimana cara mengirim bukti pembayaran?</h4>
+
+      <ol>
+        <li>Buka menu <strong>Pembayaran</strong>.</li>
+        <li>Tekan tombol Kirim Bukti Pembayaran.</li>
+        <li>Masukkan identitas customer sesuai pesanan.</li>
+        <li>Pilih tagihan dan jenis pembayaran yang sesuai.</li>
+        <li>Periksa kode produk, versi, dan nominal pembayaran.</li>
+        <li>Masukkan tanggal transfer dan unggah bukti pembayaran.</li>
+        <li>Tekan Kirim Bukti Pembayaran.</li>
+      </ol>
+
+      <button
+        type="button"
+        onclick="openCustomerPage('pembayaran')"
+      >
+        Buka Pembayaran →
+      </button>
+
     </div>
+  </details>
 
-  </div>
-
-</section>
-
+</div>
     <!-- =========================
      REKAP GO
 ========================= -->
