@@ -1144,34 +1144,47 @@ async function findCustomerPayments(
 
 </div>
 
-  <!-- MENU UTAMA -->
-  <div class="dn-feature-grid">
+ 
+<!-- MENU UTAMA -->
+<div class="dn-feature-grid">
 
-    <button class="dn-feature-card"
-      onclick="openCustomerPage('rekap')">
-      <span class="dn-feature-icon">📋</span>
-      <h3>Rekap GO</h3>
-      <p>Cek pesanan, status pembayaran, dan posisi barang.</p>
-      <span class="dn-arrow">→</span>
-    </button>
+  <button class="dn-feature-card"
+    onclick="openCustomerPage('rekap')">
 
-    <button class="dn-feature-card"
-      onclick="openCustomerPage('checkoutYuk')">
-      <span class="dn-feature-icon">🛍️</span>
-      <h3>Checkout Yuk!</h3>
-      <p>Lihat barang yang sudah siap checkout.</p>
-      <span class="dn-arrow">→</span>
-    </button>
+    <img src="maskot-rekap-pesan.png"
+         alt="Maskot Rekap GO"
+         class="dn-feature-mascot">
 
-    <button class="dn-feature-card"
-      onclick="openCustomerPage('pembayaran')">
-      <span class="dn-feature-icon">💳</span>
-      <h3>Pembayaran</h3>
-      <p>Kirim bukti pembayaran dan cek prosesnya.</p>
-      <span class="dn-arrow">→</span>
-    </button>
+    <h3>Rekap GO</h3>
+    <p>Cek pesanan, status pembayaran, dan posisi barang.</p>
+    <span class="dn-arrow">→</span>
+  </button>
 
-  </div>
+  <button class="dn-feature-card"
+    onclick="openCustomerPage('checkoutYuk')">
+
+    <img src="maskot-checkout-barang.png"
+         alt="Maskot Checkout"
+         class="dn-feature-mascot">
+
+    <h3>Checkout Yuk!</h3>
+    <p>Lihat barang yang sudah siap checkout.</p>
+    <span class="dn-arrow">→</span>
+  </button>
+
+  <button class="dn-feature-card"
+    onclick="openCustomerPage('pembayaran')">
+
+    <img src="maskot-payment.png"
+         alt="Maskot Pembayaran"
+         class="dn-feature-mascot">
+
+    <h3>Pembayaran</h3>
+    <p>Kirim bukti pembayaran dan cek prosesnya.</p>
+    <span class="dn-arrow">→</span>
+  </button>
+
+</div>
 
   <!-- PENGUMUMAN -->
 <div class="dn-section-heading dn-announcement-heading">
@@ -1182,7 +1195,7 @@ async function findCustomerPayments(
   </div>
 
   <img
-    src="mascot-announcement.png"
+    src="mascot-pengumuman.png"
     alt="Maskot Informasi Dear Nadiya"
     class="dn-announcement-mascot"
   >
@@ -1242,43 +1255,6 @@ async function findCustomerPayments(
   <details class="dn-guide-card">
 
     <summary>
-      <span class="dn-guide-icon">🔎</span>
-      <h3>Cari Pesanan</h3>
-      <p>Cara menemukan data pesanan kamu.</p>
-      <span class="dn-guide-action">Lihat panduan +</span>
-    </summary>
-
-    <div class="dn-guide-detail">
-
-      <img
-        src="Maskot-rekap.png"
-        alt="Panduan mencari pesanan"
-      >
-
-      <h4>Bagaimana cara mencari pesanan?</h4>
-
-      <ol>
-        <li>Buka menu <strong>Rekap GO</strong>.</li>
-        <li>Masukkan nama customer pada kolom pencarian.</li>
-        <li>Jika diperlukan, gunakan 4 digit terakhir nomor WhatsApp.</li>
-        <li>Pilih hasil pencarian yang sesuai dengan identitas kamu.</li>
-        <li>Buka detail rekap untuk melihat pesanan.</li>
-      </ol>
-
-      <button
-        type="button"
-        onclick="openCustomerPage('rekap')"
-      >
-        Buka Rekap GO →
-      </button>
-
-    </div>
-  </details>
-
-  <!-- PANDUAN 2 -->
-  <details class="dn-guide-card">
-
-    <summary>
       <span class="dn-guide-icon">📦</span>
       <h3>Pantau Barang</h3>
       <p>Cek status pembayaran dan posisi barang.</p>
@@ -1289,8 +1265,14 @@ async function findCustomerPayments(
 
       <img
         src="Alur-cek-rekap.png"
-        alt="Panduan memantau barang"
-      >
+        alt="Infografis panduan Pantau Barang"
+  class="dn-guide-infographic"
+  onclick="openGuideImage(this.src)"
+  role="button"
+  tabindex="0"
+  onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGuideImage(this.src); }"
+  title="Klik untuk memperbesar infografis"
+>
 
       <h4>Bagaimana cara memantau barang?</h4>
 
@@ -1312,7 +1294,7 @@ async function findCustomerPayments(
     </div>
   </details>
 
-  <!-- PANDUAN 3 -->
+  <!-- PANDUAN 2 -->
   <details class="dn-guide-card">
 
     <summary>
@@ -1326,8 +1308,14 @@ async function findCustomerPayments(
 
       <img
         src="Alur-checkout.png"
-        alt="Panduan Checkout Yuk"
-      >
+        alt="Infografis panduan Checkout Yuk"
+  class="dn-guide-infographic"
+  onclick="openGuideImage(this.src)"
+  role="button"
+  tabindex="0"
+  onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGuideImage(this.src); }"
+  title="Klik untuk memperbesar infografis"
+>
 
       <h4>Bagaimana cara checkout?</h4>
 
@@ -1349,7 +1337,7 @@ async function findCustomerPayments(
     </div>
   </details>
 
-  <!-- PANDUAN 4 -->
+  <!-- PANDUAN 3 -->
   <details class="dn-guide-card">
 
     <summary>
@@ -1363,8 +1351,14 @@ async function findCustomerPayments(
 
       <img
         src="Alur-pembayaran.png"
-        alt="Panduan upload pembayaran"
-      >
+        alt="Infografis panduan Pembayaran"
+  class="dn-guide-infographic"
+  onclick="openGuideImage(this.src)"
+  role="button"
+  tabindex="0"
+  onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGuideImage(this.src); }"
+  title="Klik untuk memperbesar infografis"
+>
 
       <h4>Bagaimana cara mengirim bukti pembayaran?</h4>
 
@@ -13807,8 +13801,111 @@ document
   
 </script>
 
+     
+<!-- POPUP INFOGRAFIS -->
+<div id="dnGuideImageModal"
+     class="dn-guide-image-modal"
+     onclick="closeGuideImage(event)">
+
+  <button type="button"
+          class="dn-guide-image-close"
+          onclick="closeGuideImage()"
+          aria-label="Tutup gambar">
+    ×
+  </button>
+
+  <img id="dnGuideImageLarge"
+       src=""
+       alt="Infografis Dear Nadiya"
+       onclick="event.stopPropagation()">
+
+  <p>Klik di luar gambar atau tekan ESC untuk menutup</p>
+</div>
+
+<script>
+function openGuideImage(imageSrc) {
+  const modal = document.getElementById('dnGuideImageModal');
+  const image = document.getElementById('dnGuideImageLarge');
+
+  if (!modal || !image) return;
+
+  image.src = imageSrc;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeGuideImage(event) {
+  if (
+    event &&
+    event.target.id !== 'dnGuideImageModal'
+  ) return;
+
+  const modal = document.getElementById('dnGuideImageModal');
+
+  if (!modal) return;
+
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeGuideImage();
+  }
+});
+
+ 
+<!-- POPUP INFOGRAFIS -->
+<div id="dnGuideImageModal"
+     class="dn-guide-image-modal"
+     onclick="closeGuideImage(event)">
+
+  <button type="button"
+          class="dn-guide-image-close"
+          onclick="closeGuideImage()"
+          aria-label="Tutup gambar">
+    ×
+  </button>
+
+  <img id="dnGuideImageLarge"
+       src=""
+       alt="Infografis Dear Nadiya"
+       onclick="event.stopPropagation()">
+
+  <p>Klik di luar gambar atau tekan ESC untuk menutup</p>
+</div>
+
+<script>
+function openGuideImage(imageSrc) {
+  const modal = document.getElementById('dnGuideImageModal');
+  const image = document.getElementById('dnGuideImageLarge');
+
+  if (!modal || !image) return;
+
+  image.src = imageSrc;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeGuideImage(event) {
+  if (
+    event &&
+    event.target.id !== 'dnGuideImageModal'
+  ) return;
+
+  const modal = document.getElementById('dnGuideImageModal');
+
+  if (!modal) return;
+
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeGuideImage();
+  }
+});
+</script>
 </body>
-
 </html>
-
-
