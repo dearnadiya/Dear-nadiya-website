@@ -10209,3 +10209,89 @@ header .brand .header-mascot {
     gap: 14px !important;
   }
 }
+
+
+/* =====================================
+   DEAR NADIYA - FEATURE MASCOT
+===================================== */
+
+.dn-feature-mascot {
+  display: block;
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  object-position: left center;
+  margin: 0 0 12px;
+}
+
+/* =====================================
+   INFOGRAPHIC CLICK TO ENLARGE
+===================================== */
+
+#dashboard .dn-guide-infographic {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 18px auto;
+  border-radius: 12px;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+#dashboard .dn-guide-infographic:hover {
+  transform: scale(1.025);
+}
+
+/* =====================================
+   IMAGE LIGHTBOX
+===================================== */
+
+.dn-guide-image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(35, 15, 45, 0.88);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.dn-guide-image-modal.active {
+  display: flex;
+}
+
+.dn-guide-image-modal img {
+  max-width: 95%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.dn-guide-image-modal p {
+  color: white;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.dn-guide-image-close {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #7b1978;
+  font-size: 30px;
+  cursor: pointer;
+}
