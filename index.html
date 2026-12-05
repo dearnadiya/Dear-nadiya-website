@@ -1202,44 +1202,13 @@ async function findCustomerPayments(
 
 </div>
 
-  <div class="dn-announcement-list">
-
-    <article class="dn-announcement">
-      <span class="dn-announcement-tag">INFO</span>
-      <div>
-        <h3>Informasi Pengiriman</h3>
-        <p>
-          Pantau informasi pengiriman dan proses
-          barang melalui pengumuman resmi Dear Nadiya.
-        </p>
-      </div>
-    </article>
-
-    <article class="dn-announcement">
-      <span class="dn-announcement-tag">UPDATE</span>
-      <div>
-        <h3>Update Rate dan Pajak</h3>
-        <p>
-          Perhatikan informasi perubahan rate,
-          pajak, dan biaya pengiriman sebelum melakukan
-          pembayaran.
-        </p>
-      </div>
-    </article>
-
-    <article class="dn-announcement">
-      <span class="dn-announcement-tag">REMINDER</span>
-      <div>
-        <h3>Jadwal dan Ketentuan GO</h3>
-        <p>
-          Pastikan kamu membaca deadline dan ketentuan
-          setiap Group Order.
-        </p>
-      </div>
-    </article>
-
-  </div>
-
+  <div
+  class="dn-announcement-list"
+  id="dnAnnouncementList"
+>
+  <p>Memuat pengumuman...</p>
+</div>
+ 
   <!-- PANDUAN INTERAKTIF -->
 <div class="dn-section-heading">
   <div>
@@ -2077,6 +2046,72 @@ required
     );
 
 
+/* =====================================
+   PENGUMUMAN DARI ADMIN
+===================================== */
+
+async function loadCustomerAnnouncementsPortal() {
+
+  const container = document.getElementById(
+    "dnAnnouncementList"
+  );
+
+  if (!container) return;
+
+  container.innerHTML = "<p>Memuat pengumuman...</p>";
+
+  const { data, error } = await supabaseClient
+    .from("customer_announcements")
+    .select("id, category, title, content, sort_order")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Gagal memuat pengumuman:", error);
+    container.innerHTML =
+      "<p>Pengumuman belum dapat dimuat. Silakan coba lagi.</p>";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML =
+      "<p>Belum ada pengumuman terbaru.</p>";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  data.forEach(function(item) {
+
+    const article = document.createElement("article");
+    article.className = "dn-announcement";
+
+    const tag = document.createElement("span");
+    tag.className = "dn-announcement-tag";
+    tag.textContent = item.category;
+
+    const content = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+
+    const description = document.createElement("p");
+    description.textContent = item.content;
+
+    content.appendChild(title);
+    content.appendChild(description);
+
+    article.appendChild(tag);
+    article.appendChild(content);
+
+    container.appendChild(article);
+
+  });
+
+}
+
+loadCustomerAnnouncementsPortal();
 
   /* =========================
      GLOBAL DATA
