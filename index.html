@@ -2003,23 +2003,29 @@ const tabunganStatus =
 
 `;
 
+  
   /* =========================
      PINDAH KE DETAIL
   ========================= */
 
   if (dashboardSection) {
-  dashboardSection.classList.remove("page-active");
+    dashboardSection.classList.remove("page-active");
+  }
+
+  if (detailSection) {
+    detailSection.classList.add("page-active");
+
+    detailSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+
 }
 
-if (detailSection) {
-  detailSection.classList.add("page-active");
-
-  detailSection.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
-
+/* =========================
+   CLOSE RECAP DETAIL
+========================= */
 /* =========================
    CLOSE RECAP DETAIL
 ========================= */
