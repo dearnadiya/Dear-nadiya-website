@@ -7,8 +7,9 @@
   <meta charset="UTF-8">
 
 <meta
-name="viewport"
-content="width=device-width, initial-scale=1"
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+>
 
 
 
@@ -13183,8 +13184,11 @@ document
   });
 
 
-// Halaman awal ketika website dibuka
-document.addEventListener("DOMContentLoaded", function() {
+// =========================================
+// AKTIFKAN HALAMAN AWAL CUSTOMER
+// =========================================
+
+(function() {
 
   const requestedPage =
     window.location.hash.replace("#", "");
@@ -13193,7 +13197,7 @@ document.addEventListener("DOMContentLoaded", function() {
     requestedPage || "dashboard"
   );
 
-});
+})();
   
 </script>
 
