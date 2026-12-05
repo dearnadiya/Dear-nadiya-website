@@ -717,11 +717,6 @@ async function findCustomerPayments(
     <span class="nav-label">Dashboard</span>
   </a>
 
-  <a href="#pesanan">
-    <span class="nav-icon">📦</span>
-    <span class="nav-label">Pesanan / PO</span>
-  </a>
-
   <a href="#rekap">
     <span class="nav-icon">📋</span>
     <span class="nav-label">Rekap GO</span>
@@ -783,57 +778,12 @@ async function findCustomerPayments(
 
 <img
 class="hero-mascot"
-src="mascot.png"
-alt="Mascot Dear Nadiya"
-
-
-
-</section>
-
-<!-- =========================
- PESANAN / PO BERJALAN
-
-========================= -->
-
-<section
-  id="pesanan"
-  class="panel"
->
-  <div class="po-intro">
-
-  <div class="po-intro-text">
-
-<p class="eyebrow">
-  GROUP ORDER
-</p>
-
-<h2>
-  Pesanan / PO Berjalan
-</h2>
-
-<p class="panel-description">
-  Lihat PO yang sedang berjalan di Dear Nadiya.
-  Untuk melakukan pemesanan, silakan hubungi Admin melalui WhatsApp.
-</p>
-
-  </div>
-
-  <div class="po-intro-mascot">
-
-<img
-  src="Maskot-order.png"
-  alt="Maskot Dear Nadiya"
+src="mascot-little-world.png"
+alt="Maskot Dear Nadiya Little World"
 >
 
-  </div>
 
-</div>
 
-  <div id="poCustomerList">
-    <p class="loading">
-      Memuat PO...
-    </p>
-  </div>
 </section>
 
     <!-- =========================
@@ -13112,7 +13062,8 @@ function closePODetail() {
     });
   }
 }
-loadPOCustomer();
+// loadPOCustomer(); 
+// Fitur Pesanan / PO sudah tidak digunakan di Customer Portal.
 
   /* =========================
    BUKA FORM PEMBAYARAN
