@@ -1807,6 +1807,334 @@ async function findCustomerPayments(
   }
 }
 
+   
+/* ==================================================
+   DEAR NADIYA - COLOR & LAYOUT REFINEMENT
+   Pink + Sky Blue + Lilac
+================================================== */
+
+:root {
+  --dn-pink-main: #f3a9d2;
+  --dn-pink-soft: #fff0f8;
+  --dn-pink-border: #f2cde3;
+  --dn-blue-main: #83c9e8;
+  --dn-blue-soft: #edf9ff;
+  --dn-blue-border: #c5e8f6;
+  --dn-lilac-soft: #f4edff;
+  --dn-lilac-border: #e3d7f5;
+  --dn-heading: #78436f;
+  --dn-body: #66566c;
+}
+
+/* Hilangkan dominasi ungu pada tombol utama */
+#rekap button,
+#checkoutYuk button,
+#pembayaran button {
+  transition: background .2s ease, border-color .2s ease,
+              box-shadow .2s ease, transform .2s ease;
+}
+
+#rekap .btn.primary,
+#checkoutYuk .btn.primary,
+#pembayaran .btn.primary,
+#paymentStartBtn {
+  background: linear-gradient(110deg, #f0a6cf, #91cfee) !important;
+  color: #573d60 !important;
+  border: 1px solid #edc4df !important;
+  box-shadow: 0 5px 14px rgba(224, 151, 198, .16);
+}
+
+#rekap button:hover,
+#checkoutYuk button:hover,
+#pembayaran button:hover {
+  transform: translateY(-1px);
+}
+
+/* ==================================================
+   A. PEMBAYARAN - MODE PEMBAYARAN
+================================================== */
+
+/* Label mode tidak lagi terpisah jauh dari pilihan */
+#paymentForm > .form-group:has(input[name="paymentTypeMode"]) {
+  display: block !important;
+  width: 100%;
+  margin: 18px 0 !important;
+}
+
+#paymentForm > .form-group:has(input[name="paymentTypeMode"]) > label {
+  display: block !important;
+  margin: 0 0 12px !important;
+  color: var(--dn-heading);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* Dua pilihan menjadi dua kartu sejajar */
+#paymentForm > .form-group:has(input[name="paymentTypeMode"]) > div {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+
+#paymentForm > .form-group:has(input[name="paymentTypeMode"]) > div > label {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  min-width: 0;
+  min-height: 62px;
+  padding: 13px 15px !important;
+  border: 1px solid var(--dn-blue-border);
+  border-radius: 15px;
+  background: var(--dn-blue-soft);
+  color: var(--dn-heading);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+#paymentForm > .form-group:has(input[name="paymentTypeMode"]) > div > label:has(input:checked) {
+  background: var(--dn-pink-soft);
+  border-color: var(--dn-pink-main);
+  box-shadow: 0 0 0 2px rgba(243, 169, 210, .15);
+}
+
+#paymentForm input[name="paymentTypeMode"] {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #df83b8;
+}
+
+/* ==================================================
+   B. PEMBAYARAN - FORM FIELD SEJAJAR
+================================================== */
+
+/* Label kiri, kolom isian kanan dengan jarak wajar */
+#paymentForm > #samePaymentTypeWrapper,
+#paymentForm > #differentPaymentTypeWrapper {
+  display: block;
+  width: 100%;
+}
+
+#paymentForm > #samePaymentTypeWrapper:not([style*="display: none"]) {
+  display: grid !important;
+  grid-template-columns: minmax(150px, 230px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 18px;
+}
+
+#paymentForm > #samePaymentTypeWrapper > label {
+  margin: 0 !important;
+}
+
+#paymentForm > #samePaymentTypeWrapper > select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Daftar jenis pembayaran per barang */
+#paymentTypePerItemList {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==================================================
+   C. REKAP GO - PILIHAN CUSTOMER
+================================================== */
+
+#recapGlobalResults {
+  width: 100%;
+  margin-top: 14px;
+}
+
+#recapGlobalResults button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  margin: 4px;
+  padding: 10px 16px;
+  border: 1px solid var(--dn-pink-border);
+  border-radius: 14px;
+  background: linear-gradient(120deg, #fff4fa, #f0faff);
+  color: #70466f;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 3px 9px rgba(196, 150, 190, .08);
+  cursor: pointer;
+}
+
+#recapGlobalResults button:hover {
+  background: linear-gradient(120deg, #ffe7f4, #e4f6ff);
+  border-color: var(--dn-blue-main);
+}
+
+/* ==================================================
+   D. CHECKOUT - PILIHAN CUSTOMER
+================================================== */
+
+#checkoutYukResults {
+  width: 100%;
+  margin-top: 14px;
+}
+
+#checkoutYukResults button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 52px;
+  margin: 5px;
+  padding: 11px 16px;
+  border: 1px solid var(--dn-blue-border);
+  border-radius: 15px;
+  background: linear-gradient(120deg, #f0faff, #fff3fa);
+  color: #68476e;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  box-shadow: 0 3px 10px rgba(125, 183, 208, .10);
+  cursor: pointer;
+}
+
+#checkoutYukResults button:hover {
+  background: linear-gradient(120deg, #e2f6ff, #ffe8f5);
+  border-color: var(--dn-pink-main);
+}
+
+/* ==================================================
+   E. KARTU PENCARIAN
+================================================== */
+
+#rekap .recap-global-search,
+#checkoutYuk .checkout-yuk-search,
+#pembayaran #customerPaymentResults {
+  border: 1px solid var(--dn-pink-border);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff9fd, #f5fbff);
+  box-shadow: 0 5px 16px rgba(195, 150, 190, .07);
+}
+
+#recapGlobalSearch,
+#checkoutCustomerSearch,
+#paymentCustomerIdentity {
+  border: 1px solid #e9cce2 !important;
+  border-radius: 14px !important;
+  background: white !important;
+  color: #5b4563 !important;
+}
+
+#recapGlobalSearch:focus,
+#checkoutCustomerSearch:focus,
+#paymentCustomerIdentity:focus {
+  border-color: #e6a4ce !important;
+  box-shadow: 0 0 0 3px rgba(243, 169, 210, .16) !important;
+  outline: none;
+}
+
+/* ==================================================
+   F. MOBILE
+================================================== */
+
+@media (max-width: 650px) {
+
+  #paymentForm > .form-group:has(input[name="paymentTypeMode"]) > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #paymentForm > #samePaymentTypeWrapper:not([style*="display: none"]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #recapGlobalResults button,
+  #checkoutYukResults button {
+    width: calc(100% - 8px);
+    justify-content: flex-start;
+    margin: 4px;
+  }
+}
+
+   
+/* =========================================
+   CUSTOMER PICKER - PINK & SKY BLUE
+========================================= */
+
+/* REKAP GO */
+#recapGlobalResults > button,
+#recapGlobalResults button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 5px;
+  padding: 10px 16px;
+  border: 1px solid #f2c2df;
+  border-radius: 14px;
+  background: #fff0f7;
+  color: #82476f;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 3px 9px rgba(225, 153, 195, .10);
+  cursor: pointer;
+}
+
+/* CHECKOUT YUK */
+#checkoutYukResults > button,
+#checkoutYukResults button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 5px;
+  padding: 10px 16px;
+  border: 1px solid #bfe4f3;
+  border-radius: 14px;
+  background: #edf9ff;
+  color: #416b83;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 3px 9px rgba(120, 190, 220, .10);
+  cursor: pointer;
+}
+
+/* WARNA BERGANTIAN PINK DAN BIRU */
+#recapGlobalResults button:nth-child(even),
+#checkoutYukResults button:nth-child(even) {
+  border-color: #bfe4f3;
+  background: #edf9ff;
+  color: #416b83;
+}
+
+#recapGlobalResults button:nth-child(odd),
+#checkoutYukResults button:nth-child(odd) {
+  border-color: #f2c2df;
+  background: #fff0f7;
+  color: #82476f;
+}
+
+/* HOVER */
+#recapGlobalResults button:hover,
+#checkoutYukResults button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 13px rgba(150, 120, 170, .13);
+  filter: brightness(.98);
+}
+
+/* FOKUS WARNA */
+#recapGlobalResults button:focus-visible,
+#checkoutYukResults button:focus-visible {
+  outline: 3px solid #d8c5f1;
+  outline-offset: 2px;
+}
+   
   </style>
 
 </head>
