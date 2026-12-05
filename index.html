@@ -1020,6 +1020,437 @@ async function findCustomerPayments(
   display: none !important;
 }
 
+   
+/* ==================================================
+   DEAR NADIYA - CUSTOMER FEATURE UPGRADE
+   Rekap GO | Checkout Yuk | Pembayaran
+   Tidak mengubah ID atau fungsi JavaScript
+================================================== */
+
+:root {
+  --dn-purple: #791d83;
+  --dn-purple-dark: #54135f;
+  --dn-pink: #f8d9f1;
+  --dn-pink-light: #fff5fc;
+  --dn-border: #efd8ed;
+  --dn-text: #49344f;
+}
+
+/* PANEL UTAMA */
+#rekap,
+#checkoutYuk,
+#pembayaran,
+#rekapDetail {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(16px, 3vw, 30px);
+  margin: 22px 0 35px;
+  border: 1px solid var(--dn-border);
+  border-radius: 26px;
+  background: #fffaff;
+  box-shadow: 0 8px 28px rgba(115, 47, 126, .07);
+  color: var(--dn-text);
+  box-sizing: border-box;
+}
+
+/* ==================================================
+   1. REKAP GO
+================================================== */
+
+#rekap .recap-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  margin-bottom: 24px;
+  border: 1px solid #efc9e9;
+  border-radius: 24px;
+  background: linear-gradient(115deg, #f9d8f1, #f2e5ff, #fff0f8);
+  overflow: hidden;
+}
+
+#rekap .recap-intro-text h2 {
+  color: var(--dn-purple-dark);
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+}
+
+#rekap .recap-intro-text .eyebrow {
+  color: var(--dn-purple);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+#rekap .recap-intro-text .panel-description {
+  color: #654d6b;
+  line-height: 1.7;
+  margin: 0;
+}
+
+#rekap .recap-intro-mascot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+#rekap .recap-intro-mascot img {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  max-height: 190px;
+  object-fit: contain;
+}
+
+/* PENCARIAN REKAP */
+#rekap .recap-global-search {
+  padding: 22px;
+  margin: 20px 0;
+  border: 1px solid var(--dn-border);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(115, 47, 126, .05);
+}
+
+#rekap .recap-global-search-title {
+  color: var(--dn-purple-dark);
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+#recapGlobalSearch {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 1px solid #d9c5df;
+  border-radius: 15px;
+  background: #fff;
+  color: var(--dn-text);
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+#recapGlobalSearch:focus {
+  border-color: #a34eae;
+  box-shadow: 0 0 0 3px rgba(163, 78, 174, .12);
+}
+
+/* AREA HASIL REKAP */
+#recap .recap-carousel {
+  width: 100%;
+  margin-top: 20px;
+}
+
+#recap .recap-carousel-track {
+  min-width: 0;
+}
+
+#recap .recap-carousel-hint {
+  color: #806b83;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* ==================================================
+   2. CHECKOUT YUK
+================================================== */
+
+#checkoutYuk .checkout-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  margin-bottom: 22px;
+  border: 1px solid #efc9e9;
+  border-radius: 24px;
+  background: linear-gradient(115deg, #f9d8f1, #f2e5ff, #fff0f8);
+  overflow: hidden;
+}
+
+#checkoutYuk .checkout-intro-text h2 {
+  color: var(--dn-purple-dark);
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+}
+
+#checkoutYuk .checkout-intro-text .panel-description {
+  color: #654d6b;
+  line-height: 1.7;
+}
+
+#checkoutYuk .checkout-intro-mascot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+#checkoutYuk .checkout-intro-mascot img {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  max-height: 190px;
+  object-fit: contain;
+}
+
+/* PENCARIAN CUSTOMER */
+#checkoutYuk .checkout-yuk-search {
+  padding: 22px;
+  margin: 20px 0;
+  border: 1px solid var(--dn-border);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(115, 47, 126, .05);
+}
+
+#checkoutYuk .checkout-yuk-search label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--dn-purple-dark);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+#checkoutCustomerSearch {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 1px solid #d9c5df;
+  border-radius: 15px;
+  background: white;
+  color: var(--dn-text);
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+#checkoutCustomerSearch:focus {
+  border-color: #a34eae;
+  box-shadow: 0 0 0 3px rgba(163, 78, 174, .12);
+}
+
+/* HASIL CHECKOUT */
+#checkoutYuk .checkout-yuk-results {
+  width: 100%;
+  min-width: 0;
+  margin-top: 20px;
+}
+
+#checkoutYuk .checkout-yuk-empty {
+  padding: 35px 20px;
+  border: 1px dashed #dfb9df;
+  border-radius: 20px;
+  background: #fff5fc;
+  text-align: center;
+}
+
+#checkoutYuk .checkout-yuk-empty strong {
+  display: block;
+  color: var(--dn-purple-dark);
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+#checkoutYuk .checkout-yuk-empty p {
+  color: #806b83;
+  line-height: 1.6;
+}
+
+/* ==================================================
+   3. PEMBAYARAN
+================================================== */
+
+#pembayaran .payment-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  margin-bottom: 24px;
+  border: 1px solid #efc9e9;
+  border-radius: 24px;
+  background: linear-gradient(115deg, #f9d8f1, #f2e5ff, #fff0f8);
+  overflow: hidden;
+}
+
+#pembayaran .payment-intro-text h2 {
+  color: var(--dn-purple-dark);
+  font-size: clamp(27px, 4vw, 40px);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+}
+
+#pembayaran .payment-intro-text .panel-description {
+  color: #654d6b;
+  line-height: 1.7;
+}
+
+#pembayaran .payment-intro-mascot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+#pembayaran .payment-intro-mascot img {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  max-height: 190px;
+  object-fit: contain;
+}
+
+/* TOMBOL MULAI PEMBAYARAN */
+#paymentStartBtn {
+  margin-top: 12px;
+  min-height: 48px;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #9c4db0, #70217f);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(112, 33, 127, .18);
+}
+
+/* FORM PEMBAYARAN */
+#pembayaran .payment-form {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--dn-border);
+  border-radius: 22px;
+  background: white;
+  box-sizing: border-box;
+}
+
+#pembayaran .payment-form .form-group {
+  margin-bottom: 16px;
+}
+
+#pembayaran .payment-form .form-group label {
+  color: var(--dn-purple-dark);
+  font-weight: 750;
+}
+
+#pembayaran .payment-form input:not([type="checkbox"]):not([type="radio"]),
+#pembayaran .payment-form select,
+#pembayaran .payment-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid #d9c5df;
+  border-radius: 13px;
+  background: #fffaff;
+  color: var(--dn-text);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+#pembayaran .payment-form input:focus,
+#pembayaran .payment-form select:focus,
+#pembayaran .payment-form textarea:focus {
+  border-color: #a34eae;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(163, 78, 174, .10);
+}
+
+#pembayaran .payment-form .btn.primary {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #9c4db0, #70217f);
+  color: white;
+  font-weight: 800;
+}
+
+/* ==================================================
+   TABEL DAN KONTEN DINAMIS
+================================================== */
+
+#rekap .table-wrap,
+#checkoutYuk .table-wrap,
+#pembayaran .table-wrap {
+  border: 1px solid var(--dn-border);
+  border-radius: 17px;
+  overflow-x: auto;
+}
+
+#rekap table,
+#checkoutYuk table,
+#pembayaran table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#rekap th,
+#checkoutYuk th,
+#pembayaran th {
+  background: #fbe8f7;
+  color: var(--dn-purple-dark);
+  font-weight: 800;
+}
+
+#rekap td,
+#checkoutYuk td,
+#pembayaran td {
+  border-bottom: 1px solid #f2e5f1;
+}
+
+#rekap tbody tr:hover,
+#checkoutYuk tbody tr:hover,
+#pembayaran tbody tr:hover {
+  background: #fff5fc;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 700px) {
+
+  #rekap .recap-intro,
+  #checkoutYuk .checkout-intro,
+  #pembayaran .payment-intro {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    padding: 20px 16px;
+  }
+
+  #rekap .recap-intro-mascot img,
+  #checkoutYuk .checkout-intro-mascot img,
+  #pembayaran .payment-intro-mascot img {
+    max-width: 210px;
+    max-height: 160px;
+  }
+
+  #rekap .recap-intro-text,
+  #checkoutYuk .checkout-intro-text,
+  #pembayaran .payment-intro-text {
+    text-align: center;
+  }
+
+  #rekap .recap-global-search,
+  #checkoutYuk .checkout-yuk-search {
+    padding: 17px;
+  }
+
+  #rekap,
+  #checkoutYuk,
+  #pembayaran,
+  #rekapDetail {
+    padding: 14px;
+    border-radius: 19px;
+  }
+}
+
+
   </style>
 
 </head>
