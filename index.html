@@ -52,18 +52,26 @@
   box-sizing: border-box;
 }
 
-/* Dashboard sebagai halaman awal */
-#dashboard {
-  display: flex !important;
+/* =====================================
+   SISTEM NAVIGASI CUSTOMER PORTAL
+===================================== */
+
+/* Semua halaman disembunyikan */
+.portal > section {
+  display: none !important;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
-/* Halaman aktif */
+/* Hanya halaman aktif yang ditampilkan */
 .portal > section.page-active {
   display: block !important;
 }
 
+/* Dashboard tersusun vertikal */
 .portal > section#dashboard.page-active {
-  display: flex !important;
+  display: block !important;
 }
 
     /* =========================
