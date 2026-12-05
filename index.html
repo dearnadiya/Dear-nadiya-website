@@ -679,6 +679,269 @@ async function findCustomerPayments(
 
     }
 
+   
+/* ======================================
+   DEAR NADIYA - NEW CUSTOMER DASHBOARD
+====================================== */
+
+#dashboard.page-active {
+  display: block !important;
+}
+
+.dn-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 35px;
+  margin-bottom: 24px;
+  border-radius: 28px;
+  background: linear-gradient(120deg, #f9d8f1, #f1e4ff, #fff0f7);
+  border: 1px solid #f2c9e9;
+  overflow: hidden;
+}
+
+.dn-hero-content {
+  flex: 1;
+}
+
+.dn-eyebrow {
+  color: #a14b9c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.dn-hero h1 {
+  color: #71166e;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.05;
+  margin: 12px 0;
+}
+
+.dn-hero p {
+  color: #553d60;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.dn-hero button {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 22px;
+  margin-top: 12px;
+  color: white;
+  background: #a33c91;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dn-hero-image {
+  flex: 0 0 34%;
+  text-align: center;
+}
+
+.dn-hero-image img {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  object-fit: contain;
+}
+
+.dn-welcome-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  margin-bottom: 25px;
+  border-radius: 22px;
+  background: #fff0fa;
+  border: 1px solid #f2d1ed;
+}
+
+.dn-avatar {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8b6e6;
+  color: white;
+  font-size: 30px;
+}
+
+.dn-welcome-card h2 {
+  color: #751c75;
+  margin: 0 0 5px;
+}
+
+.dn-welcome-card p {
+  color: #66536e;
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.dn-welcome-card small {
+  color: #a66a9e;
+}
+
+.dn-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.dn-feature-card {
+  position: relative;
+  text-align: left;
+  padding: 24px;
+  border: 1px solid #efd2ec;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff5fc, #f6edff);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.dn-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px #b77bb326;
+}
+
+.dn-feature-icon {
+  font-size: 38px;
+}
+
+.dn-feature-card h3 {
+  color: #771c76;
+  margin: 12px 0 6px;
+  font-size: 19px;
+}
+
+.dn-feature-card p {
+  color: #68546e;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.dn-arrow {
+  display: block;
+  color: #bd58aa;
+  font-size: 22px;
+  text-align: right;
+  margin-top: 10px;
+}
+
+.dn-section-heading {
+  margin: 35px 0 16px;
+}
+
+.dn-section-heading h2 {
+  color: #761d75;
+  margin: 6px 0;
+}
+
+.dn-announcement-list {
+  display: grid;
+  gap: 12px;
+}
+
+.dn-announcement {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid #f0d8ed;
+  border-radius: 17px;
+  background: #fffaff;
+}
+
+.dn-announcement-tag {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: #f7d9ef;
+  color: #8d3185;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.dn-announcement h3 {
+  color: #6d216d;
+  margin: 0 0 5px;
+}
+
+.dn-announcement p {
+  color: #76677c;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dn-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.dn-guide-card {
+  padding: 20px;
+  border: 1px solid #ecd5f0;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff4fa, #f3eaff);
+}
+
+.dn-guide-card > span {
+  font-size: 32px;
+}
+
+.dn-guide-card h3 {
+  color: #741c76;
+  margin: 12px 0 7px;
+}
+
+.dn-guide-card p {
+  color: #65546d;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+
+  .dn-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 20px;
+  }
+
+  .dn-hero-image {
+    flex: auto;
+  }
+
+  .dn-hero-image img {
+    max-width: 230px;
+  }
+
+  .dn-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dn-guide-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dn-welcome-card {
+    align-items: flex-start;
+  }
+
+}
+
+@media (max-width: 420px) {
+  .dn-guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 
 </head>
@@ -746,48 +1009,173 @@ async function findCustomerPayments(
 
   <main class="portal">
 
-<!-- =========================
- DASHBOARD / WELCOME
 
-========================= -->
+<section id="dashboard" class="dashboard-page">
 
-<section
-  class="hero"
-  id="dashboard"
->
+  <!-- HERO BANNER -->
+  <div class="dn-hero">
 
-  <div class="hero-content">
+    <div class="dn-hero-content">
+      <span class="dn-eyebrow">WELCOME TO DEAR NADIYA ♡</span>
 
-<p class="eyebrow">
-  WELCOME TO DEAR NADIYA
-</p>
+      <h1>Your K-Pop<br>Order Hub!</h1>
 
-<h1>
-  Your K-Pop Order<br>
-  Journey Starts Here ♥
-</h1>
+      <p>
+        Temukan Group Order, pantau rekap pesanan,
+        lakukan checkout, dan kirim bukti pembayaran
+        dengan mudah di sini.
+      </p>
 
-<p>
-  Temukan Group Order yang sedang dibuka,
-  pantau perjalanan pesananmu,
-  dan cek rekap pesanan dengan mudah.
-</p>
+      <button onclick="openCustomerPage('rekap')">
+        Jelajahi Rekap GO →
+      </button>
+    </div>
 
-<p>
-  Tidak perlu login.
-  Cukup cari data pesananmu kapan saja
-  melalui Customer Portal Dear Nadiya.
-</p>
+    <div class="dn-hero-image">
+      <img src="mascot-little-world.png"
+           alt="Dear Nadiya Little World">
+    </div>
 
   </div>
 
-<img
-class="hero-mascot"
-src="mascot-little-world.png"
-alt="Maskot Dear Nadiya Little World"
->
+  <!-- SAPAAN CUSTOMER -->
+  <div class="dn-welcome-card">
 
+    <div class="dn-avatar">♡</div>
 
+    <div>
+      <h2>Hai, Dearest! 💗</h2>
+      <p>
+        Selamat datang di dunia kecil Dear Nadiya.
+        Yuk, temukan dan pantau perjalanan pesananmu!
+      </p>
+      <small>Customer Portal • No Login Required</small>
+    </div>
+
+  </div>
+
+  <!-- MENU UTAMA -->
+  <div class="dn-feature-grid">
+
+    <button class="dn-feature-card"
+      onclick="openCustomerPage('rekap')">
+      <span class="dn-feature-icon">📋</span>
+      <h3>Rekap GO</h3>
+      <p>Cek pesanan, status pembayaran, dan posisi barang.</p>
+      <span class="dn-arrow">→</span>
+    </button>
+
+    <button class="dn-feature-card"
+      onclick="openCustomerPage('checkoutYuk')">
+      <span class="dn-feature-icon">🛍️</span>
+      <h3>Checkout Yuk!</h3>
+      <p>Lihat barang yang sudah siap checkout.</p>
+      <span class="dn-arrow">→</span>
+    </button>
+
+    <button class="dn-feature-card"
+      onclick="openCustomerPage('pembayaran')">
+      <span class="dn-feature-icon">💳</span>
+      <h3>Pembayaran</h3>
+      <p>Kirim bukti pembayaran dan cek prosesnya.</p>
+      <span class="dn-arrow">→</span>
+    </button>
+
+  </div>
+
+  <!-- PENGUMUMAN -->
+  <div class="dn-section-heading">
+    <div>
+      <span class="dn-eyebrow">LATEST INFORMATION</span>
+      <h2>📢 Pengumuman</h2>
+    </div>
+  </div>
+
+  <div class="dn-announcement-list">
+
+    <article class="dn-announcement">
+      <span class="dn-announcement-tag">INFO</span>
+      <div>
+        <h3>Informasi Pengiriman</h3>
+        <p>
+          Pantau informasi pengiriman dan proses
+          barang melalui pengumuman resmi Dear Nadiya.
+        </p>
+      </div>
+    </article>
+
+    <article class="dn-announcement">
+      <span class="dn-announcement-tag">UPDATE</span>
+      <div>
+        <h3>Update Rate dan Pajak</h3>
+        <p>
+          Perhatikan informasi perubahan rate,
+          pajak, dan biaya pengiriman sebelum melakukan
+          pembayaran.
+        </p>
+      </div>
+    </article>
+
+    <article class="dn-announcement">
+      <span class="dn-announcement-tag">REMINDER</span>
+      <div>
+        <h3>Jadwal dan Ketentuan GO</h3>
+        <p>
+          Pastikan kamu membaca deadline dan ketentuan
+          setiap Group Order.
+        </p>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- PANDUAN -->
+  <div class="dn-section-heading">
+    <div>
+      <span class="dn-eyebrow">HOW TO USE</span>
+      <h2>♡ Panduan Dear Nadiya</h2>
+    </div>
+  </div>
+
+  <div class="dn-guide-grid">
+
+    <div class="dn-guide-card">
+      <span>🔎</span>
+      <h3>Cari Pesanan</h3>
+      <p>
+        Buka Rekap GO, lalu cari menggunakan
+        nama customer atau 4 digit terakhir WhatsApp.
+      </p>
+    </div>
+
+    <div class="dn-guide-card">
+      <span>📦</span>
+      <h3>Pantau Barang</h3>
+      <p>
+        Periksa status pembayaran dan posisi
+        barang melalui detail rekap.
+      </p>
+    </div>
+
+    <div class="dn-guide-card">
+      <span>🛒</span>
+      <h3>Checkout</h3>
+      <p>
+        Cari nama customer untuk melihat barang
+        yang sudah siap checkout.
+      </p>
+    </div>
+
+    <div class="dn-guide-card">
+      <span>💗</span>
+      <h3>Upload Pembayaran</h3>
+      <p>
+        Isi identitas customer dan kirim bukti
+        pembayaran melalui menu Pembayaran.
+      </p>
+    </div>
+
+  </div>
 
 </section>
 
