@@ -10295,3 +10295,58 @@ header .brand .header-mascot {
   font-size: 30px;
   cursor: pointer;
 }
+
+    /* =====================================
+   CUSTOMER ANNOUNCEMENT - 3 CATEGORIES
+===================================== */
+
+#dashboard .dn-announcement-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#dashboard .dn-announcement {
+  min-width: 0;
+  min-height: 145px;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid #f0d8ed;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffaff, #fff3fb);
+}
+
+#dashboard .dn-announcement > div {
+  min-width: 0;
+}
+
+#dashboard .dn-announcement h3 {
+  margin: 4px 0 10px;
+  color: #59305f;
+  font-size: 17px;
+}
+
+#dashboard .dn-announcement p {
+  margin: 0;
+  color: #65516f;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#dashboard .dn-announcement-empty {
+  color: #96849b;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  #dashboard .dn-announcement-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #dashboard .dn-announcement-list {
+    grid-template-columns: 1fr;
+  }
+}
