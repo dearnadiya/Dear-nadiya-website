@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
 :root {
-  --p: #e66f9f;
-  --h: #d84e86;
-  --u: #543663;
-  --l: #f2e7f4;
-  --line: #eadce8;
-  --t: #4c4350;
+  --p: #f18ab9;
+  --h: #df5f9e;
+  --u: #8753ad;
+  --l: #e9e5fa;
+  --line: #e8dff0;
+  --t: #49365c;
 }
 
 * {
@@ -16,7 +16,7 @@
 body {
   margin: 0;
   font-family: Nunito, Arial;
-  background: #fffafd;
+  background: linear-gradient(180deg, #f5faff 0%, #fff8fd 55%, #f8f4ff 100%);
   color: var(--t);
 }
 
