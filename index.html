@@ -31,35 +31,43 @@ content="width=device-width, initial-scale=1"
   box-sizing: border-box;
 }
 
-
 /* ==========================================
-   SEMUA FITUR UTAMA HARUS TURUN KE BAWAH
+   SISTEM HALAMAN CUSTOMER DEAR NADIYA
 ========================================== */
 
-.portal > section {
+.portal {
   display: block !important;
   width: 100% !important;
-  max-width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 30px 20px 60px;
   box-sizing: border-box;
-  float: none !important;
+}
+
+/* Sembunyikan semua halaman utama */
+.portal > section {
+  display: none !important;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  float: none;
   position: relative;
 }
 
-
-/* Urutan halaman */
-
-#dashboard,
-#pesanan,
-#rekap,
-#checkoutYuk,
-#pembayaran {
+/* Tampilkan hanya halaman yang aktif */
+.portal > section.page-active {
   display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box;
-  float: none !important;
 }
 
+/* Hero Dashboard */
+#dashboard.page-active {
+  display: flex !important;
+}
+
+/* Detail rekap tetap bisa dibuka */
+#rekapDetail.page-active {
+  display: block !important;
+}
 
     /* =========================
        HERO
@@ -2004,14 +2012,9 @@ const tabunganStatus =
 
   if (dashboardSection) {
 
-    dashboardSection.style.display =
-      "none";
+    dashboardSection.classList.remove("page-active");
 
-  }
-
-
-  detailSection.style.display =
-    "block";
+detailSection.classList.add("page-active");
 
 
   detailSection.scrollIntoView({
@@ -2046,16 +2049,14 @@ function closeRecapDetail() {
 
   if (detailSection) {
 
-    detailSection.style.display =
-      "none";
+    detailSection.classList.remove("page-active");
 
   }
 
 
   if (dashboardSection) {
 
-    dashboardSection.style.display =
-      "block";
+    dashboardSection.classList.add("page-active");
 
   }
 
@@ -13094,6 +13095,111 @@ if (paymentStartBtn && paymentForm) {
   );
 
 }
+
+ /* =========================================
+   NAVIGASI HALAMAN CUSTOMER
+   DEAR NADIYA
+========================================= */
+
+function openCustomerPage(pageId) {
+
+  const allowedPages = [
+    "dashboard",
+    "rekap",
+    "checkoutYuk",
+    "pembayaran"
+  ];
+
+  if (!allowedPages.includes(pageId)) {
+    pageId = "dashboard";
+  }
+
+  // Sembunyikan seluruh halaman utama
+  document
+    .querySelectorAll(".portal > section")
+    .forEach(section => {
+      section.classList.remove("page-active");
+    });
+
+  // Tampilkan halaman yang dipilih
+  const activePage =
+    document.getElementById(pageId);
+
+  if (activePage) {
+    activePage.classList.add("page-active");
+  }
+
+  // Sembunyikan detail rekap jika pindah halaman
+  if (pageId !== "rekap") {
+    const detail =
+      document.getElementById("rekapDetail");
+
+    if (detail) {
+      detail.classList.remove("page-active");
+    }
+  }
+
+  // Perbarui menu navigasi aktif
+  document
+    .querySelectorAll("header nav a")
+    .forEach(link => {
+
+      const linkPage =
+        link.getAttribute("href")?.replace("#", "");
+
+      link.classList.toggle(
+        "active",
+        linkPage === pageId
+      );
+
+    });
+
+  // Perbarui alamat halaman
+  history.replaceState(
+    null,
+    "",
+    "#" + pageId
+  );
+
+  // Kembali ke bagian atas
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// Klik navigasi utama
+document
+  .querySelectorAll("header nav a[href^='#']")
+  .forEach(link => {
+
+    link.addEventListener("click", function(event) {
+
+      event.preventDefault();
+
+      const pageId =
+        this.getAttribute("href").replace("#", "");
+
+      openCustomerPage(pageId);
+
+    });
+
+  });
+
+
+// Halaman awal ketika website dibuka
+document.addEventListener("DOMContentLoaded", function() {
+
+  const requestedPage =
+    window.location.hash.replace("#", "");
+
+  openCustomerPage(
+    requestedPage || "dashboard"
+  );
+
+});
   
 </script>
 
