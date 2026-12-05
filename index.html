@@ -2199,6 +2199,301 @@ async function findCustomerPayments(
     min-width: 0;
   }
 }
+
+   
+/* =========================================
+   DASHBOARD - 3 KARTU PENGUMUMAN SEJAJAR
+========================================= */
+
+#dashboard .dn-announcement-list {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100%;
+  align-items: stretch;
+}
+
+#dashboard .dn-announcement {
+  min-width: 0;
+  padding: 14px !important;
+  gap: 9px !important;
+  border-radius: 16px !important;
+  box-sizing: border-box;
+}
+
+/* Label kategori */
+#dashboard .dn-announcement-tag {
+  align-self: flex-end;
+  padding: 5px 10px;
+  font-size: 10px !important;
+}
+
+/* Judul */
+#dashboard .dn-announcement-content h3 {
+  margin: 0 0 7px !important;
+  font-size: 14px !important;
+  line-height: 1.4;
+}
+
+/* Isi pengumuman */
+#dashboard .dn-announcement-content p {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+
+/* Navigasi carousel */
+#dashboard .dn-announcement-navigation {
+  gap: 8px;
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+#dashboard .dn-announcement-arrow {
+  width: 27px;
+  height: 27px;
+  font-size: 15px;
+}
+
+#dashboard .dn-announcement-counter {
+  font-size: 11px;
+}
+
+/* Tablet dan HP */
+@media (max-width: 650px) {
+  #dashboard .dn-announcement-list {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  #dashboard .dn-announcement {
+    padding: 15px !important;
+  }
+}
+
+ 
+/* ==========================================
+   PANDUAN DEAR NADIYA - KARTU LEBIH RINGKAS
+========================================== */
+
+#dashboard .dn-guide-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: stretch;
+}
+
+#dashboard .dn-guide-card {
+  min-width: 0;
+  padding: 14px !important;
+  border: 1px solid #f0d5e8 !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg, #fff4fa, #f0faff) !important;
+  box-sizing: border-box;
+}
+
+#dashboard .dn-guide-card > summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#dashboard .dn-guide-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+#dashboard .dn-guide-icon {
+  font-size: 27px !important;
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+
+#dashboard .dn-guide-card > summary h3 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  color: #82476f !important;
+}
+
+#dashboard .dn-guide-card > summary p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  color: #716477 !important;
+}
+
+#dashboard .dn-guide-action {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 12px !important;
+  font-weight: 700;
+  color: #c05e9c !important;
+}
+
+/* Isi panduan ketika dibuka */
+#dashboard .dn-guide-detail {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f0d5e8;
+}
+
+#dashboard .dn-guide-detail img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  #dashboard .dn-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* Ponsel */
+@media (max-width: 600px) {
+  #dashboard .dn-guide-card {
+    padding: 12px !important;
+    border-radius: 15px !important;
+  }
+
+  #dashboard .dn-guide-icon {
+    font-size: 24px !important;
+  }
+
+  #dashboard .dn-guide-card > summary h3 {
+    font-size: 14px !important;
+  }
+
+  #dashboard .dn-guide-card > summary p {
+    font-size: 11px !important;
+  }
+
+  #dashboard .dn-guide-action {
+    font-size: 11px !important;
+  }
+}
+
+/* Ponsel sangat kecil */
+@media (max-width: 350px) {
+  #dashboard .dn-guide-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+   
+/* ==========================================
+   PEMBAYARAN - GRID KOTAK TAGIHAN PER BATCH
+========================================== */
+
+/* Area daftar batch */
+#customerPaymentList {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Setiap kartu batch */
+#customerPaymentList > div[data-search-text] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100%;
+  margin: 0 !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #f0cfe3 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #fffafd, #f4fbff) !important;
+  box-shadow: 0 3px 10px rgba(190, 145, 185, .08) !important;
+  overflow-wrap: anywhere;
+}
+
+/* Nama barang */
+#customerPaymentList > div[data-search-text] > div:nth-child(2) {
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  overflow-wrap: anywhere;
+}
+
+/* Ringkasan nominal */
+#customerPaymentList > div[data-search-text] > div:nth-child(4) {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 6px 10px !important;
+}
+
+/* Label dan nominal */
+#customerPaymentList > div[data-search-text] > div:nth-child(4) > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Jumlah versi dan deadline */
+#customerPaymentList > div[data-search-text] > div:nth-child(5) {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Detail versi/member */
+#customerPaymentList > div[data-search-text] details {
+  margin-top: 8px !important;
+}
+
+#customerPaymentList > div[data-search-text] details summary {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Pilih Batch Ini */
+#customerPaymentList > div[data-search-text] > label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 10px !important;
+  padding: 10px 0 0 !important;
+  box-sizing: border-box;
+  border-top: 1px solid #f0dce9 !important;
+  color: #82476f;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#customerPaymentList .payment-batch-checkbox {
+  flex: 0 0 19px;
+  width: 19px !important;
+  height: 19px !important;
+  accent-color: #e58fbd;
+}
+
+/* Warna kartu selang-seling */
+#customerPaymentList > div[data-search-text]:nth-child(even) {
+  border-color: #c5e5f2 !important;
+  background: linear-gradient(145deg, #f5fbff, #edf9ff) !important;
+}
+
+/* Ponsel: satu kartu memenuhi lebar */
+@media (max-width: 650px) {
+  #customerPaymentList {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  #customerPaymentList > div[data-search-text] {
+    padding: 13px !important;
+  }
+}
    
   </style>
 
@@ -11469,14 +11764,11 @@ if (
                        TAMPILKAN TAGIHAN
                     ========================= */
 
-                   resultList.innerHTML = `
-  <p>
+                   
+resultList.innerHTML = `
+  <p class="payment-customer-heading">
     <b>Customer:</b>
     ${customer.name}
-  </p>
-
-  <p>
-    <b>Tagihan Kamu:</b>
   </p>
 
   <div
