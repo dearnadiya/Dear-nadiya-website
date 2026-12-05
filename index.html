@@ -2134,6 +2134,71 @@ async function findCustomerPayments(
   outline: 3px solid #d8c5f1;
   outline-offset: 2px;
 }
+
+   
+/* =========================================
+   PEMBAYARAN - CUSTOMER PICKER
+   Samakan dengan Rekap GO & Checkout Yuk!
+========================================= */
+
+#pembayaran #customerPaymentList {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: stretch;
+  gap: 9px !important;
+  margin-top: 12px;
+}
+
+#pembayaran #customerPaymentList > button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-width: 135px;
+  max-width: 100%;
+  min-height: 46px;
+  margin: 0 !important;
+  padding: 11px 16px !important;
+  border: 1px solid #f2c2df !important;
+  border-radius: 14px !important;
+  background: #fff0f7 !important;
+  color: #82476f !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 3px 9px rgba(225, 153, 195, .10);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+/* Warna bergantian */
+#pembayaran #customerPaymentList > button:nth-child(even) {
+  border-color: #bfe4f3 !important;
+  background: #edf9ff !important;
+  color: #416b83 !important;
+}
+
+#pembayaran #customerPaymentList > button:nth-child(odd) {
+  border-color: #f2c2df !important;
+  background: #fff0f7 !important;
+  color: #82476f !important;
+}
+
+/* Hover */
+#pembayaran #customerPaymentList > button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 13px rgba(150, 120, 170, .13);
+  filter: brightness(.98);
+}
+
+@media (max-width: 600px) {
+  #pembayaran #customerPaymentList > button {
+    flex: 1 1 calc(50% - 9px);
+    min-width: 0;
+  }
+}
    
   </style>
 
