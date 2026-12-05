@@ -2052,6 +2052,7 @@ required
    PENGUMUMAN CUSTOMER
 ===================================== */
 
+
 async function loadCustomerPortalAnnouncements() {
 
   const container = document.getElementById(
@@ -2085,65 +2086,42 @@ async function loadCustomerPortalAnnouncements() {
     .from("customer_announcements")
     .select("id, category, title, content, sort_order, is_active")
     .eq("is_active", true)
-    .order("sort_order", { ascending: true });
-
-  if (error) {
-
-    console.error(
-      "Gagal memuat pengumuman customer:",
-      error
-    );
-
-    container.innerHTML = categories.map(function(category) {
-
-      return `
-        <article class="dn-announcement">
-
-          <span class="dn-announcement-tag">
-            ${category.key}
-          </span>
-
-          <div>
-            <h3>${category.title}</h3>
-            <p>
-              Pengumuman belum dapat dimuat.
-              Silakan coba kembali nanti.
-            </p>
-          </div>
-
-        </article>
-      `;
-
-    }).join("");
-
-    return;
-  }
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
 
   function safeText(value) {
-
     return String(value || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
-
   }
 
-  const announcements = data || [];
+  if (error) {
+    console.error(
+      "Gagal memuat pengumuman customer:",
+      error
+    );
+  }
 
-  container.innerHTML = categories.map(function(category) {
+  const announcements = error ? [] : (data || []);
+
+  const currentIndexes = {
+    INFO: 0,
+    UPDATE: 0,
+    REMINDER: 0
+  };
+
+  function renderCategory(category) {
 
     const items = announcements.filter(function(item) {
-
       return String(item.category || "")
         .trim()
         .toUpperCase() === category.key;
-
     });
 
     if (items.length === 0) {
-
       return `
         <article class="dn-announcement">
 
@@ -2151,42 +2129,123 @@ async function loadCustomerPortalAnnouncements() {
             ${category.key}
           </span>
 
-          <div>
+          <div class="dn-announcement-content">
             <h3>${category.title}</h3>
 
             <p class="dn-announcement-empty">
-              ${category.empty}
+              ${error
+                ? "Pengumuman belum dapat dimuat. Silakan coba kembali nanti."
+                : category.empty}
             </p>
           </div>
 
         </article>
       `;
-
     }
 
-    return items.map(function(item) {
+    const index = currentIndexes[category.key] || 0;
+    const item = items[index];
 
-      return `
-        <article class="dn-announcement">
+    return `
+      <article class="dn-announcement">
 
-          <span class="dn-announcement-tag">
-            ${category.key}
-          </span>
+        <span class="dn-announcement-tag">
+          ${category.key}
+        </span>
 
-          <div>
-            <h3>${safeText(item.title)}</h3>
+        <div class="dn-announcement-content">
 
-            <p>
-              ${safeText(item.content).replace(/\n/g, "<br>")}
-            </p>
+          <h3>${safeText(item.title)}</h3>
+
+          <p>
+            ${safeText(item.content).replace(/\n/g, "<br>")}
+          </p>
+
+        </div>
+
+        ${items.length > 1 ? `
+          <div class="dn-announcement-navigation">
+
+            <button
+              type="button"
+              class="dn-announcement-arrow"
+              data-category="${category.key}"
+              data-direction="prev"
+              aria-label="Pengumuman sebelumnya"
+            >
+              &#8592;
+            </button>
+
+            <span class="dn-announcement-counter">
+              ${index + 1} / ${items.length}
+            </span>
+
+            <button
+              type="button"
+              class="dn-announcement-arrow"
+              data-category="${category.key}"
+              data-direction="next"
+              aria-label="Pengumuman berikutnya"
+            >
+              &#8594;
+            </button>
+
           </div>
+        ` : ""}
 
-        </article>
-      `;
+      </article>
+    `;
+  }
 
+  function renderAllCategories() {
+
+    container.innerHTML = categories.map(function(category) {
+      return renderCategory(category);
     }).join("");
 
-  }).join("");
+  }
+
+  // Tampilkan tepat 3 kotak kategori
+  renderAllCategories();
+
+  // Navigasi carousel di dalam masing-masing kotak
+  container.onclick = function(event) {
+
+    const button = event.target.closest(
+      ".dn-announcement-arrow"
+    );
+
+    if (!button) return;
+
+    const categoryKey = button.dataset.category;
+    const direction = button.dataset.direction;
+
+    const category = categories.find(function(item) {
+      return item.key === categoryKey;
+    });
+
+    if (!category) return;
+
+    const items = announcements.filter(function(item) {
+      return String(item.category || "")
+        .trim()
+        .toUpperCase() === categoryKey;
+    });
+
+    if (items.length <= 1) return;
+
+    let index = currentIndexes[categoryKey] || 0;
+
+    if (direction === "next") {
+      index = (index + 1) % items.length;
+    } else {
+      index = (index - 1 + items.length) % items.length;
+    }
+
+    currentIndexes[categoryKey] = index;
+
+    renderAllCategories();
+  };
 
 }
  
