@@ -9833,3 +9833,202 @@ footer {
   max-width: 100%;
   box-sizing: border-box;
 }
+
+
+/* =========================================
+   DEAR NADIYA - DASHBOARD REFINEMENT
+========================================= */
+
+/* MASKOT HEADER */
+header .brand .header-mascot {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* WELCOME CARD */
+#dashboard .dn-welcome-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 26px;
+  margin: 24px 0;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #fff0fa, #f2eaff);
+  border: 1px solid #f2d1ed;
+}
+
+#dashboard .dn-welcome-image {
+  flex: 0 0 125px;
+}
+
+#dashboard .dn-welcome-image img {
+  display: block;
+  width: 100%;
+  max-width: 125px;
+  height: auto;
+  object-fit: contain;
+}
+
+#dashboard .dn-welcome-content {
+  min-width: 0;
+}
+
+#dashboard .dn-welcome-content h2 {
+  margin: 7px 0;
+  color: #751c75;
+}
+
+#dashboard .dn-welcome-content p {
+  line-height: 1.7;
+  color: #66536e;
+}
+
+/* ANNOUNCEMENT HEADING */
+#dashboard .dn-announcement-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+#dashboard .dn-announcement-mascot {
+  display: block;
+  width: 115px;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+/* GUIDE HEADING */
+#dashboard .dn-section-heading p {
+  color: #76647b;
+  margin-top: 5px;
+}
+
+/* INTERACTIVE GUIDE */
+#dashboard .dn-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#dashboard .dn-guide-card {
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #ecd5f0;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff4fa, #f3eaff);
+  overflow: hidden;
+}
+
+#dashboard .dn-guide-card summary {
+  display: block;
+  padding: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#dashboard .dn-guide-card summary::-webkit-details-marker {
+  display: none;
+}
+
+#dashboard .dn-guide-icon {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#dashboard .dn-guide-card summary h3 {
+  color: #771c76;
+  margin: 0 0 7px;
+}
+
+#dashboard .dn-guide-card summary p {
+  color: #68546e;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+#dashboard .dn-guide-action {
+  display: inline-block;
+  color: #c34585;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#dashboard .dn-guide-card[open] {
+  border-color: #d99bd4;
+  background: #fffaff;
+}
+
+#dashboard .dn-guide-detail {
+  padding: 18px 20px 22px;
+  border-top: 1px solid #f0d8ed;
+  background: #fffaff;
+}
+
+#dashboard .dn-guide-detail img {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  max-height: 160px;
+  margin: 0 auto 15px;
+  object-fit: contain;
+}
+
+#dashboard .dn-guide-detail h4 {
+  color: #751c75;
+  margin: 10px 0;
+}
+
+#dashboard .dn-guide-detail ol {
+  padding-left: 21px;
+  line-height: 1.7;
+  color: #594a60;
+}
+
+#dashboard .dn-guide-detail li {
+  margin-bottom: 7px;
+}
+
+#dashboard .dn-guide-detail button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #543663, #d84e86);
+  color: white;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  #dashboard .dn-welcome-card {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  #dashboard .dn-welcome-image {
+    flex-basis: 90px;
+  }
+
+  #dashboard .dn-welcome-image img {
+    max-width: 90px;
+  }
+
+  #dashboard .dn-announcement-mascot {
+    width: 85px;
+  }
+
+  #dashboard .dn-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #dashboard .dn-guide-card summary {
+    padding: 17px;
+  }
+}
