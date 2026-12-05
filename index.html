@@ -1450,6 +1450,362 @@ async function findCustomerPayments(
   }
 }
 
+   
+/* =========================================
+   CHECKOUT YUK - CUSTOMER & ITEM SELECTION
+========================================= */
+
+#checkoutYuk .checkout-yuk-items-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(14px, 2.5vw, 24px);
+  border: 1px solid #efd8ed;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(115, 47, 126, .06);
+}
+
+#checkoutYuk .checkout-yuk-back-member {
+  align-self: flex-start;
+  padding: 10px 17px;
+  border: 1px solid #e5c8e7;
+  border-radius: 30px;
+  background: #fff7fc;
+  color: #791d83;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#checkoutYuk .checkout-yuk-selected-member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 18px 22px;
+  border: 1px solid #f0d2ec;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #fff0fa, #f7efff);
+}
+
+#checkoutYuk .checkout-yuk-selected-member > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#checkoutYuk .checkout-yuk-selected-member span {
+  color: #806b83;
+  font-size: 12px;
+}
+
+#checkoutYuk .checkout-yuk-selected-member strong {
+  color: #64166f;
+  font-size: 17px;
+}
+
+#checkoutYuk .checkout-yuk-items-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#checkoutYuk .checkout-yuk-items-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#checkoutYuk .checkout-yuk-items-header strong {
+  color: #64166f;
+  font-size: 19px;
+}
+
+#checkoutYuk .checkout-yuk-items-header span {
+  color: #806b83;
+  font-size: 13px;
+}
+
+#checkoutYuk .checkout-yuk-select-all {
+  padding: 10px 15px;
+  border: 1px solid #e3c4e6;
+  border-radius: 12px;
+  background: #fff7fc;
+  color: #791d83;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* TABEL CHECKOUT */
+#checkoutYuk .checkout-yuk-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #efd8ed;
+  border-radius: 16px;
+}
+
+#checkoutYuk .checkout-yuk-table {
+  min-width: 650px;
+}
+
+#checkoutYuk .checkout-yuk-table-head,
+#checkoutYuk .checkout-yuk-table-row {
+  display: grid;
+  grid-template-columns: 48px 115px minmax(180px, 1.5fr) minmax(120px, 1fr) minmax(145px, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+}
+
+#checkoutYuk .checkout-yuk-table-head {
+  background: #fbe8f7;
+  color: #681873;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#checkoutYuk .checkout-yuk-table-row {
+  border-top: 1px solid #f2e5f1;
+  color: #49344f;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+#checkoutYuk .checkout-yuk-table-row:hover {
+  background: #fff5fc;
+}
+
+#checkoutYuk .checkout-yuk-table-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#checkoutYuk .checkout-yuk-table-row strong {
+  color: #54135f;
+}
+
+#checkoutYuk .checkout-yuk-table-row-disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  background: #faf8fa;
+}
+
+#checkoutYuk .checkout-yuk-table-row input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #8c3b9b;
+}
+
+/* STATUS */
+#checkoutYuk .checkout-yuk-status-ready,
+#checkoutYuk .checkout-yuk-status-pending,
+#checkoutYuk .checkout-yuk-status-unpaid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 7px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+#checkoutYuk .checkout-yuk-status-ready {
+  background: #e4f8e9;
+  color: #23743b;
+}
+
+#checkoutYuk .checkout-yuk-status-pending {
+  background: #f2e8ff;
+  color: #75419a;
+}
+
+#checkoutYuk .checkout-yuk-status-unpaid {
+  background: #fff0df;
+  color: #a45c16;
+}
+
+/* RINGKASAN PILIHAN */
+#checkoutYuk .checkout-yuk-selection-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 17px 20px;
+  border: 1px solid #efd8ed;
+  border-radius: 17px;
+  background: #fff6fc;
+}
+
+#checkoutYuk .checkout-yuk-selection-footer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#checkoutYuk .checkout-yuk-selection-footer span {
+  color: #806b83;
+  font-size: 12px;
+}
+
+#checkoutYuk .checkout-yuk-selection-footer strong {
+  color: #64166f;
+  font-size: 19px;
+}
+
+#checkoutYuk .checkout-yuk-continue-button {
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #9c4db0, #70217f);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#checkoutYuk .checkout-yuk-continue-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE CHECKOUT */
+@media (max-width: 600px) {
+  #checkoutYuk .checkout-yuk-selected-member {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #checkoutYuk .checkout-yuk-selection-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #checkoutYuk .checkout-yuk-continue-button {
+    width: 100%;
+  }
+}
+
+   
+/* =========================================
+   PEMBAYARAN - BILL & PAYMENT FORM
+========================================= */
+
+#pembayaran #customerPaymentResults {
+  padding: 18px;
+  border: 1px solid #efd8ed;
+  border-radius: 17px;
+  background: #fff7fc;
+}
+
+#pembayaran #customerPaymentResults > label {
+  display: block;
+  margin-bottom: 12px;
+  color: #64166f;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+#pembayaran #customerPaymentList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#pembayaran #customerPaymentList > button {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 15px;
+  border: 1px solid #e8cce8;
+  border-radius: 12px;
+  background: white;
+  color: #64166f;
+  text-align: left;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#pembayaran #customerPaymentList > button:hover {
+  background: #fbedf8;
+  border-color: #bd82c3;
+}
+
+#pembayaran #paymentForm {
+  gap: 16px;
+  max-width: 100%;
+  margin-top: 20px;
+  padding: clamp(16px, 3vw, 25px);
+  border: 1px solid #efd8ed;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 6px 20px rgba(115, 47, 126, .05);
+}
+
+#pembayaran #paymentForm .form-group {
+  padding: 0;
+  margin: 0;
+}
+
+#pembayaran #paymentForm .form-group > label {
+  display: block;
+  margin-bottom: 8px;
+  color: #64166f;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#pembayaran #paymentForm input:not([type="radio"]):not([type="checkbox"]),
+#pembayaran #paymentForm select,
+#pembayaran #paymentForm textarea {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dfcce2;
+  border-radius: 12px;
+  background: #fffaff;
+  box-sizing: border-box;
+}
+
+#pembayaran #paymentForm input[readonly] {
+  background: #f8f1fa;
+  color: #684d70;
+}
+
+#pembayaran #paymentForm input[type="radio"] {
+  accent-color: #8c3b9b;
+}
+
+#pembayaran #paymentForm input[type="file"] {
+  min-height: auto;
+  padding: 12px;
+  border: 1px dashed #c58bc9;
+  background: #fff7fc;
+}
+
+#pembayaran #paymentForm button.btn.primary {
+  min-height: 49px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #9c4db0, #70217f);
+  color: white;
+  font-weight: 800;
+}
+
+#pembayaran #paymentForm button.btn.primary:hover {
+  filter: brightness(1.06);
+}
+
+@media (max-width: 600px) {
+  #pembayaran #paymentForm {
+    padding: 16px;
+  }
+}
 
   </style>
 
