@@ -3667,30 +3667,30 @@ footer {
   */
 
   .recap-global-table-header,
-  .recap-global-table-row {
+.recap-global-table-row {
+  width: 1110px;
+  min-width: 1110px;
 
-    width: 820px;
-    min-width: 820px;
+  box-sizing: border-box;
+  display: grid;
 
-    box-sizing: border-box;
+  grid-template-columns:
+    85px
+    180px
+    115px
+    85px
+    85px
+    110px
+    110px
+    125px
+    115px
+    100px;
 
-    display: grid;
+  align-items: center;
 
-    grid-template-columns:
-      85px
-      180px
-      115px
-      85px
-      85px
-      110px
-      110px
-      110px;
-
-    align-items: center;
-
-    padding-left: 6px;
-    padding-right: 6px;
-  }
+  padding-left: 6px;
+  padding-right: 6px;
+}
 
 
   /* =========================
@@ -3917,28 +3917,29 @@ footer {
 
   .recap-global-table-header,
 .recap-global-table-row {
-    width: 880px;
-    min-width: 880px;
-  
-    box-sizing: border-box;
+  width: 1110px;
+  min-width: 1110px;
 
-    display: grid;
+  box-sizing: border-box;
+  display: grid;
 
-    grid-template-columns:
-      85px
-      180px
-      115px
-      85px
-      85px
-      110px
-      110px
-      110px;
+  grid-template-columns:
+    85px
+    180px
+    115px
+    85px
+    85px
+    110px
+    110px
+    125px
+    115px
+    100px;
 
-    align-items: center;
+  align-items: center;
 
-    padding-left: 6px;
-    padding-right: 6px;
-  }
+  padding-left: 6px;
+  padding-right: 6px;
+}
 
 
   /* Header tabel */
@@ -10518,4 +10519,69 @@ header .brand .header-mascot {
   #dashboard .dn-announcement-list {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* =====================================================
+   FIX FINAL - GLOBAL REKAP 10 KOLOM
+===================================================== */
+
+#recapGlobalResults .recap-global-table-header,
+#recapGlobalResults .recap-global-table-row {
+  display: grid !important;
+
+  grid-template-columns:
+    0.8fr
+    1.6fr
+    1.15fr
+    0.9fr
+    0.9fr
+    1.25fr
+    1.35fr
+    1.35fr
+    1.25fr
+    1.15fr !important;
+
+  align-items: center;
+}
+
+/* Deadline CO */
+#recapGlobalResults .recap-table-deadline {
+  white-space: nowrap;
+  min-width: 0;
+  font-size: 8px;
+}
+
+/* Tanggal CO */
+#recapGlobalResults .recap-table-checkout-date {
+  white-space: nowrap;
+  min-width: 0;
+  font-size: 8px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+
+  #recapGlobalResults .recap-global-table-header,
+  #recapGlobalResults .recap-global-table-row {
+    width: 1110px !important;
+    min-width: 1110px !important;
+
+    grid-template-columns:
+      85px
+      180px
+      115px
+      85px
+      85px
+      110px
+      110px
+      125px
+      115px
+      100px !important;
+  }
+
+  #recapGlobalResults .recap-global-table-body {
+    width: 1110px !important;
+    min-width: 1110px !important;
+  }
+
 }
