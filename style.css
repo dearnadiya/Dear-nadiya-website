@@ -3465,7 +3465,7 @@ footer {
 
 .recap-global-table-header,
 .recap-global-table-row {
-  display:grid;
+  display: grid;
 
   grid-template-columns:
     0.8fr
@@ -3475,9 +3475,11 @@ footer {
     0.9fr
     1.25fr
     1.35fr
-    1.35fr;
+    1.35fr
+    1.25fr
+    1.15fr;
 
-  align-items:center;
+  align-items: center;
 }
 
 
