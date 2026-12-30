@@ -2494,6 +2494,75 @@ async function findCustomerPayments(
     padding: 13px !important;
   }
 }
+
+   /* ==================================
+   DEADLINE CO SHOPEE
+================================== */
+
+.recap-table-deadline {
+  min-width: 125px;
+}
+
+.deadline-co-display {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.deadline-co-display strong {
+  font-size: 11px;
+  color: #51445c;
+}
+
+.deadline-co-display span {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.deadline-safe {
+  color: #26764a;
+  background: #e8f7ed;
+}
+
+.deadline-warning {
+  color: #986000;
+  background: #fff2cf;
+}
+
+.deadline-today {
+  color: #b42318;
+  background: #ffe2df;
+}
+
+.deadline-overdue {
+  color: #fff;
+  background: #c62828;
+}
+
+.deadline-empty {
+  color: #999;
+}
+
+.recap-checkout-archive summary:hover {
+  background: #f8eef8;
+}
+
+.recap-checkout-archive small {
+  display: block;
+  color: #999;
+  margin-bottom: 5px;
+}
+
+.recap-checkout-archive strong {
+  display: block;
+  color: #51445c;
+  overflow-wrap: anywhere;
+}
    
   </style>
 
@@ -4571,6 +4640,140 @@ function getPaymentStatusDisplay(item) {
   );
 }
 
+ /* ==========================================
+   DEADLINE CO SHOPEE
+========================================== */
+
+function getDeadlineInfo(item) {
+
+  const status = String(
+    item.customer_status || ""
+  ).trim().toLowerCase();
+
+  // Barang yang sudah checkout tidak dihitung
+  if (status === "sudah checkout shopee") {
+    return null;
+  }
+
+  if (!item.co_deadline) {
+    return null;
+  }
+
+  // Tanggal database berupa YYYY-MM-DD
+  const parts = String(
+    item.co_deadline
+  ).substring(0, 10).split("-");
+
+  if (parts.length !== 3) {
+    return null;
+  }
+
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
+
+  const deadline = new Date(
+    year,
+    month - 1,
+    day
+  );
+
+  if (isNaN(deadline.getTime())) {
+    return null;
+  }
+
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+  deadline.setHours(0, 0, 0, 0);
+
+  const daysLeft = Math.round(
+    (deadline.getTime() - today.getTime()) /
+    86400000
+  );
+
+  const dateText = deadline.toLocaleDateString(
+    "id-ID",
+    {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    }
+  );
+
+  let label = "";
+  let className = "";
+
+  if (daysLeft < 0) {
+    label =
+      "🚨 Terlewat " +
+      Math.abs(daysLeft) +
+      " hari";
+
+    className = "deadline-overdue";
+
+  } else if (daysLeft === 0) {
+    label = "🔴 Deadline hari ini";
+
+    className = "deadline-today";
+
+  } else if (daysLeft <= 7) {
+    label =
+      "⚠️ " +
+      daysLeft +
+      " hari lagi";
+
+    className = "deadline-warning";
+
+  } else {
+    label =
+      "🟢 " +
+      daysLeft +
+      " hari lagi";
+
+    className = "deadline-safe";
+  }
+
+  return {
+    daysLeft: daysLeft,
+    dateText: dateText,
+    label: label,
+    className: className
+  };
+}
+
+
+/* ==========================================
+   TAMPILAN KOLOM DEADLINE CO
+========================================== */
+
+function getDeadlineCODisplay(item) {
+
+  const info = getDeadlineInfo(item);
+
+  if (!info) {
+    return `
+      <span class="deadline-empty">
+        -
+      </span>
+    `;
+  }
+
+  return `
+    <div class="deadline-co-display">
+
+      <strong>
+        ${info.dateText}
+      </strong>
+
+      <span class="${info.className}">
+        ${info.label}
+      </span>
+
+    </div>
+  `;
+}
+
   /* =========================
    SEARCH CUSTOMER IN RECAP
 ========================= */
@@ -5002,7 +5205,8 @@ async function loadRecap() {
       remaining_amount,
       customer_status,
       tracking_status,
-      batch_tracking_status
+      batch_tracking_status,
+      co_deadline
     `
   );
     
@@ -5949,6 +6153,9 @@ else {
   item.customer_status ||
   "Belum Checkout Shopee",
 
+   co_deadline:
+  meta?.co_deadline || null,
+
   price:
   price,
 
@@ -6185,8 +6392,29 @@ function setupRecapGlobalSearch() {
     selectedFilter
   ) {
 
-    let filtered =
-      items.slice();
+    // Pisahkan barang aktif dan barang yang sudah checkout
+const activeItems = items.filter(
+  function(item) {
+
+    return normalize(
+      item.customer_status
+    ) !== "sudah checkout shopee";
+
+  }
+);
+
+const archivedItems = items.filter(
+  function(item) {
+
+    return normalize(
+      item.customer_status
+    ) === "sudah checkout shopee";
+
+  }
+);
+
+// Tabel utama hanya menampilkan barang aktif
+let filtered = activeItems.slice();
 
 
     /* =========================
@@ -6214,37 +6442,60 @@ function setupRecapGlobalSearch() {
 
     }
 
+   /* ==========================================
+   URUTKAN BERDASARKAN DEADLINE CO
+========================================== */
+
+filtered.sort(function(a, b) {
+
+  const deadlineA = getDeadlineInfo(a);
+  const deadlineB = getDeadlineInfo(b);
+
+  // Barang tanpa deadline ditempatkan terakhir
+  if (!deadlineA && !deadlineB) {
+    return 0;
+  }
+
+  if (!deadlineA) {
+    return 1;
+  }
+
+  if (!deadlineB) {
+    return -1;
+  }
+
+  // Deadline terdekat atau terlewat paling atas
+  return deadlineA.daysLeft - deadlineB.daysLeft;
+
+});
 
     /* =========================
        JIKA TIDAK ADA DATA
     ========================= */
 
-    if (!filtered.length) {
+    if (!filtered.length && !archivedItems.length) {
 
-      results.innerHTML = `
-        <div class="recap-search-empty">
+  results.innerHTML = `
+    <div class="recap-search-empty">
 
-          <div class="recap-search-icon">
-            🔎
-          </div>
+      <div class="recap-search-icon">
+        🔎
+      </div>
 
-          <strong>
-            Tidak ada pesanan
-          </strong>
+      <strong>
+        Tidak ada pesanan
+      </strong>
 
-          <p>
-            Tidak ada pesanan yang
-            sesuai dengan status CO
-            yang dipilih.
-          </p>
+      <p>
+        Belum ada pesanan aktif maupun arsip checkout.
+      </p>
 
-        </div>
-      `;
+    </div>
+  `;
 
-      return;
+  return;
 
-    }
-
+}
 
     /* =========================
        RINGKASAN CUSTOMER
@@ -6458,14 +6709,6 @@ function setupRecapGlobalSearch() {
               Sudah bisa di CO
             </option>
 
-
-            <option
-              value="sudah-co"
-              ${selectedFilter === "sudah-co" ? "selected" : ""}
-            >
-              Sudah di CO
-            </option>
-
           </select>
 
         </div>
@@ -6512,10 +6755,14 @@ function setupRecapGlobalSearch() {
             </div>
 
             <div>
-              CO Shopee
-            </div>
+  CO Shopee
+</div>
 
-            <div>
+<div>
+  Deadline CO
+</div>
+
+<div>
   Tanggal CO
 </div>
 
@@ -6652,11 +6899,15 @@ function setupRecapGlobalSearch() {
                     </div>
 
                     <div
+  class="recap-table-cell recap-table-deadline"
+>
+  ${getDeadlineCODisplay(item)}
+</div>
+
+<div
   class="recap-table-cell recap-table-checkout-date"
 >
-  ${getCheckoutDateDisplay(
-    item
-  )}
+  ${getCheckoutDateDisplay(item)}
 </div>
 
                   </div>
@@ -6667,6 +6918,136 @@ function setupRecapGlobalSearch() {
             ).join("")}
 
           </div>
+
+          <!-- ==================================
+     ARSIP CHECKOUT SHOPEE
+================================== -->
+
+<details
+  class="recap-checkout-archive"
+  style="
+    margin-top:18px;
+    border:1px solid #ead7e9;
+    border-radius:14px;
+    background:#fff;
+    overflow:hidden;
+  "
+>
+
+  <summary
+    style="
+      cursor:pointer;
+      padding:16px;
+      font-weight:700;
+      color:#80527d;
+      background:#fcf7fc;
+    "
+  >
+
+    📦 Arsip Checkout Shopee
+
+    <span
+      style="
+        float:right;
+        font-weight:600;
+      "
+    >
+      ${archivedItems.length} Barang
+    </span>
+
+  </summary>
+
+
+  <div
+    style="
+      padding:14px;
+      overflow-x:auto;
+    "
+  >
+
+    ${
+      archivedItems.length
+
+        ? archivedItems.map(
+            function(item) {
+
+              return `
+
+                <div
+                  style="
+                    display:grid;
+                    grid-template-columns:
+                      1fr 1.5fr 1fr 1fr;
+                    gap:10px;
+                    padding:12px;
+                    margin-bottom:8px;
+                    border:1px solid #eee;
+                    border-radius:10px;
+                    font-size:12px;
+                  "
+                >
+
+                  <div>
+                    <small>Batch</small>
+                    <strong>
+                      ${display(
+                        item.batch_code ||
+                        item.product_code ||
+                        "-"
+                      )}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <small>Nama Barang</small>
+                    <strong>
+                      ${display(
+                        item.item_name ||
+                        item.product_name ||
+                        "-"
+                      )}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <small>Versi / Member</small>
+                    <strong>
+                      ${display(
+                        item.product_version || "-"
+                      )}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <small>Tanggal CO</small>
+                    <strong>
+                      ${getCheckoutDateDisplay(item)}
+                    </strong>
+                  </div>
+
+                </div>
+
+              `;
+
+            }
+          ).join("")
+
+        : `
+          <p
+            style="
+              text-align:center;
+              color:#999;
+              padding:15px;
+            "
+          >
+            Belum ada barang yang checkout Shopee.
+          </p>
+        `
+    }
+
+  </div>
+
+</details>
 
         </div>
 
